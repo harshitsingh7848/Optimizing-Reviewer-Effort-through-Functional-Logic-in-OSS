@@ -1,10 +1,9 @@
 """
-RQ1 Full POC: PR Prioritization — Complete Experiment
+RQ1 Full POC: PR Prioritization - Complete Experiment
 =======================================================
 Builds on the ground truth comparison and runs the complete POC with:
 
   1. Ground truth comparison (6 single GTs + 4 composite combinations)
-     — fixed plot with readable labels
 
   2. Full feature set (11 features including real social network metrics)
      vs. structural-only (8 features) to show what social features add
@@ -57,10 +56,6 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import f1_score, roc_auc_score, accuracy_score
 
-
-# ---------------------------------------------------------------------------
-# ground truth definitions
-# ---------------------------------------------------------------------------
 
 SINGLE_GTS = {
     "GT1_comments":    "total_comments",
@@ -121,10 +116,6 @@ SOCIAL_FEATURES = [
 
 ALL_FEATURES = STRUCTURAL_FEATURES + SOCIAL_FEATURES
 
-
-# ---------------------------------------------------------------------------
-# helpers
-# ---------------------------------------------------------------------------
 
 def word_count(text):
     return len(text.split()) if text else 0
@@ -194,9 +185,6 @@ def get_labels(records, gt_name):
     return labels
 
 
-# ---------------------------------------------------------------------------
-# evaluation
-# ---------------------------------------------------------------------------
 
 def run_cv(X, y, n_splits=5):
     skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=42)
@@ -241,9 +229,6 @@ def run_leave_one_repo_out(records, y, X, repos):
     return results
 
 
-# ---------------------------------------------------------------------------
-# plotting
-# ---------------------------------------------------------------------------
 
 def plot_gt_comparison(all_results, metric, ylabel, title, out_path):
     gt_names = list(all_results.keys())
@@ -276,7 +261,6 @@ def plot_gt_comparison(all_results, metric, ylabel, title, out_path):
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
-    # annotate best
     ax.annotate("★ Best", xy=(best_idx, means[best_idx] + stds[best_idx] + 0.04),
                 ha="center", fontsize=8, color="#2E5FA3")
 
@@ -299,7 +283,6 @@ def plot_feature_importance(importances, feature_names, title, out_path):
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
-    # legend
     from matplotlib.patches import Patch
     legend = [Patch(color="#2E5FA3", label="Social network features"),
               Patch(color="#8FADD4", label="Structural / code features")]
@@ -378,10 +361,6 @@ def plot_structural_vs_social(struct_res, full_res, out_path):
     print(f"  Saved: {out_path}")
 
 
-# ---------------------------------------------------------------------------
-# main
-# ---------------------------------------------------------------------------
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", default="data/pr_dataset_multi_repo.json")
@@ -405,12 +384,10 @@ def main():
     X_struct = build_feature_matrix(records, STRUCTURAL_FEATURES)
     X_full   = build_feature_matrix(records, ALL_FEATURES)
 
-    # -----------------------------------------------------------------------
-    # PART 1: ground truth comparison (9 GTs) using structural features
-    # -----------------------------------------------------------------------
-    print(f"\n{'='*65}")
+
+
     print("PART 1: Ground Truth Comparison (structural features, 9 GTs)")
-    print(f"{'='*65}")
+
 
     gt_results = {}
     label_info = {}
@@ -434,15 +411,8 @@ def main():
     print(f"\n  ★ Best GT by AUC: {GT_FULL_LABELS[best_gt]}  "
           f"(AUC={gt_results[best_gt]['auc_mean']:.3f})")
 
-    # -----------------------------------------------------------------------
-    # PART 2: structural vs. full features
-    # Use GT1 (comment count) as label — avoids leakage since comment_word_count
-    # and review_rounds (in full feature set) are correlated with but distinct
-    # from total_comments. For a clean comparison we use GT1 throughout Part 2+
-    # -----------------------------------------------------------------------
-    print(f"\n{'='*65}")
+
     print(f"PART 2: Structural vs. Full Features  (label: GT1 comment count)")
-    print(f"{'='*65}")
 
     y_best    = get_labels(records, "GT1_comments")  # fixed label for clean comparison
     cv_struct = run_cv(X_struct, y_best, n_splits=args.folds)
@@ -453,12 +423,9 @@ def main():
     delta_auc = cv_full["auc_mean"] - cv_struct["auc_mean"]
     print(f"  Social features add: ΔAUC={delta_auc:+.3f}")
 
-    # -----------------------------------------------------------------------
-    # PART 3: cross-repo (leave-one-repo-out) on best GT, full features
-    # -----------------------------------------------------------------------
-    print(f"\n{'='*65}")
+
+
     print("PART 3: Cross-Repo Evaluation (leave-one-repo-out)")
-    print(f"{'='*65}")
 
     unique_repos = list(set(repos))
     if len(unique_repos) < 2:
@@ -472,12 +439,8 @@ def main():
                   f"AUC={stats['auc']}  F1={stats['f1']}  "
                   f"(n_test={stats['n_test']})")
 
-    # -----------------------------------------------------------------------
-    # PART 4: feature importance (full model, best GT)
-    # -----------------------------------------------------------------------
-    print(f"\n{'='*65}")
+
     print("PART 4: Feature Importance (full model, best GT)")
-    print(f"{'='*65}")
 
     rf_full = RandomForestClassifier(n_estimators=100, random_state=42)
     rf_full.fit(X_full, y_best)
@@ -488,9 +451,7 @@ def main():
         tag = " ← social" if name in SOCIAL_FEATURES else ""
         print(f"  {name:<30} {imp:.4f}{tag}")
 
-    # -----------------------------------------------------------------------
-    # PART 5: ranked priority list (top 20)
-    # -----------------------------------------------------------------------
+
     proba_full = rf_full.predict_proba(X_full)[:, 1]
     ranked_idx = np.argsort(proba_full)[::-1]
     ranked_list = [
@@ -513,9 +474,7 @@ def main():
               f"score={pr['priority_score']}  comments={pr['total_comments']}  "
               f"title={pr['title'][:50]}")
 
-    # -----------------------------------------------------------------------
-    # plots
-    # -----------------------------------------------------------------------
+
     print("\nGenerating figures ...")
 
     plot_gt_comparison(
@@ -546,9 +505,7 @@ def main():
             os.path.join(args.figdir, "rq1_cross_repo.png"),
         )
 
-    # -----------------------------------------------------------------------
-    # save
-    # -----------------------------------------------------------------------
+
     output = {
         "experiment":   "RQ1 Full POC",
         "dataset":      args.dataset,

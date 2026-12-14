@@ -1,20 +1,14 @@
 """
 RQ1: Ground Truth Label Validation
 =====================================
-Verifies that GT8 (Comments + Wordiness) labels are humanly interpretable
-by showing that "high effort" PRs have significantly more of every signal
-a human reviewer would associate with effort.
 
 Outputs:
   1. Console table: avg values per field for high vs low effort PRs
   2. results/rq1_label_validation/validation_report.json
-  3. figures/rq1_label_validation/validation_boxplots.png  — distributions
+  3. figures/rq1_label_validation/validation_boxplots.png  - distributions
   4. figures/rq1_label_validation/validation_ratio.png     — ratio bar chart
   5. figures/rq1_label_validation/class_balance.png        — split per repo
 
-Usage:
-    python -m src.get_rq1_label_validation \\
-        --dataset data/pr_dataset_multi_repo.json
 """
 
 import argparse
@@ -29,13 +23,8 @@ import matplotlib.pyplot as plt
 from scipy import stats
 
 
-# ---------------------------------------------------------------------------
-# configuration
-# ---------------------------------------------------------------------------
-
 GT8_FIELDS = ["total_comments", "comment_word_count"]
 
-# fields to compare between high and low effort groups
 CHECK_FIELDS = [
     ("total_comments",        "Total comments"),
     ("review_rounds",         "Review rounds"),
@@ -46,13 +35,9 @@ CHECK_FIELDS = [
     ("deletions",             "Lines deleted"),
     ("files_changed",         "Files changed"),
     ("commit_count",          "Commit count"),
-    ("cyclomatic_delta_total","Cyclomatic complexity Δ"),
+    ("cyclomatic_delta_total","Cyclomatic complexity delta"),
 ]
 
-
-# ---------------------------------------------------------------------------
-# labeling (same logic as all other scripts)
-# ---------------------------------------------------------------------------
 
 def binarize_gt8_median(records):
     fields = GT8_FIELDS
@@ -90,10 +75,6 @@ def binarize_gt8_median(records):
     return labels, repo_median
 
 
-# ---------------------------------------------------------------------------
-# plotting
-# ---------------------------------------------------------------------------
-
 def plot_boxplots(high_prs, low_prs, out_path):
     fields_to_plot = [
         ("total_comments",     "Total comments"),
@@ -111,7 +92,6 @@ def plot_boxplots(high_prs, low_prs, out_path):
         high_vals = [r.get(field, 0) for r in high_prs]
         low_vals  = [r.get(field, 0) for r in low_prs]
 
-        # clip top 1% for readability
         cap = np.percentile(high_vals + low_vals, 99)
         high_vals = [min(v, cap) for v in high_vals]
         low_vals  = [min(v, cap) for v in low_vals]
@@ -211,10 +191,6 @@ def plot_class_balance(records, labels, out_path):
     print(f"  Saved: {out_path}")
 
 
-# ---------------------------------------------------------------------------
-# main
-# ---------------------------------------------------------------------------
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", default="data/pr_dataset_multi_repo.json")
@@ -230,17 +206,13 @@ def main():
         records = json.load(f)
     print(f"  {len(records)} PRs\n")
 
-    # label
     labels, repo_medians = binarize_gt8_median(records)
     high_prs = [r for r, l in zip(records, labels) if l == 1]
     low_prs  = [r for r, l in zip(records, labels) if l == 0]
 
-    # -----------------------------------------------------------------------
-    # 1. class balance per repo
-    # -----------------------------------------------------------------------
-    print("=" * 65)
+
     print("Class balance per repository (should be ~50/50 per repo):")
-    print("=" * 65)
+
     repo_counts = defaultdict(lambda: {"high": 0, "low": 0, "total": 0})
     for r, l in zip(records, labels):
         repo_counts[r["repo"]]["high"  if l == 1 else "low"] += 1
@@ -259,16 +231,11 @@ def main():
     print(f"  GLOBAL: high={global_high} ({global_high/len(labels)*100:.1f}%)  "
           f"low={global_low} ({global_low/len(labels)*100:.1f}%)\n")
 
-    # -----------------------------------------------------------------------
-    # 2. field comparison table
-    # -----------------------------------------------------------------------
-    print("=" * 75)
+
     print("Effort signal comparison: High vs Low effort PRs")
     print("(verifies labels match human intuition about 'hard' PRs)")
-    print("=" * 75)
     print(f"  {'Field':<28} {'High avg':>10} {'Low avg':>10} {'Ratio':>7}  "
           f"{'p-value':>10}  {'Significant?':>12}")
-    print("-" * 75)
 
     field_stats = []
     for field, label in CHECK_FIELDS:
@@ -279,7 +246,7 @@ def main():
         low_avg  = float(np.mean(low_vals))
         ratio    = high_avg / low_avg if low_avg > 0 else float("inf")
 
-        # Mann-Whitney U test (non-parametric, good for skewed data)
+        # Mann-Whitney U test (non-parametric)
         stat, pval = stats.mannwhitneyu(high_vals, low_vals, alternative="greater")
         significant = "YES ✓" if pval < 0.05 else "no"
 
@@ -298,15 +265,12 @@ def main():
 
     print()
     print("  p-value < 0.05 = statistically significant difference (Mann-Whitney U test)")
-    print("  Ratio > 2× = high-effort PRs have at least double the signal\n")
+    print("  Ratio > 2x = high-effort PRs have at least double the signal\n")
 
-    # -----------------------------------------------------------------------
-    # 3. sample PRs for manual inspection
-    # -----------------------------------------------------------------------
-    print("=" * 65)
+
+
     print("Sample HIGH effort PRs (for manual verification on GitHub):")
-    print("=" * 65)
-    # sort by total_comments descending
+
     top_high = sorted(high_prs, key=lambda r: r.get("total_comments", 0), reverse=True)[:10]
     for r in top_high:
         print(f"  [{r['repo']}] PR #{r.get('pr_number','?')}  "
@@ -314,10 +278,9 @@ def main():
               f"rounds={r.get('review_rounds',0)}  "
               f"duration={r.get('review_duration_hours',0):.0f}h")
 
-    print()
-    print("=" * 65)
+
     print("Sample LOW effort PRs (for manual verification on GitHub):")
-    print("=" * 65)
+
     top_low = sorted(low_prs, key=lambda r: r.get("total_comments", 0))[:10]
     for r in top_low:
         print(f"  [{r['repo']}] PR #{r.get('pr_number','?')}  "
@@ -325,9 +288,7 @@ def main():
               f"rounds={r.get('review_rounds',0)}  "
               f"duration={r.get('review_duration_hours',0):.0f}h")
 
-    # -----------------------------------------------------------------------
-    # plots
-    # -----------------------------------------------------------------------
+
     print("\nGenerating figures ...")
     plot_boxplots(high_prs, low_prs,
                   os.path.join(args.figdir, "validation_boxplots.png"))
@@ -336,9 +297,7 @@ def main():
     plot_class_balance(records, labels,
                        os.path.join(args.figdir, "class_balance.png"))
 
-    # -----------------------------------------------------------------------
-    # save JSON
-    # -----------------------------------------------------------------------
+
     output = {
         "experiment":   "RQ1 Label Validation",
         "dataset":      args.dataset,

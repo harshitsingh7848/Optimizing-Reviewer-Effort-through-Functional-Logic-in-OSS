@@ -1,0 +1,232 @@
+{
+  "experiment": "RQ1 Ground Truth Comparison",
+  "dataset": "data/pr_dataset_multi_repo.json",
+  "n_prs": 2468,
+  "repos": {
+    "django/django": 468,
+    "microsoft/vscode": 1000,
+    "scikit-learn/scikit-learn": 1000
+  },
+  "features": [
+    "body_word_count",
+    "additions",
+    "deletions",
+    "files_changed",
+    "commit_count",
+    "cyclomatic_delta_total",
+    "max_nesting_depth",
+    "logic_density_total"
+  ],
+  "model": "Random Forest (n_estimators=100)",
+  "cv_folds": 5,
+  "label_summary": {
+    "GT1_total_comments": {
+      "field": "total_comments",
+      "n_high": 1177,
+      "n_low": 1291,
+      "balance": 0.477,
+      "repo_medians": {
+        "django/django": 7.0,
+        "microsoft/vscode": 3.0,
+        "scikit-learn/scikit-learn": 6.5
+      }
+    },
+    "GT2_review_rounds": {
+      "field": "review_rounds",
+      "n_high": 1018,
+      "n_low": 1450,
+      "balance": 0.412,
+      "repo_medians": {
+        "django/django": 4.0,
+        "microsoft/vscode": 2.0,
+        "scikit-learn/scikit-learn": 4.0
+      }
+    },
+    "GT3_comment_wordiness": {
+      "field": "comment_word_count",
+      "n_high": 1233,
+      "n_low": 1235,
+      "balance": 0.5,
+      "repo_medians": {
+        "django/django": 214.5,
+        "microsoft/vscode": 155.0,
+        "scikit-learn/scikit-learn": 215.0
+      }
+    },
+    "GT4_participant_count": {
+      "field": "participant_count",
+      "n_high": 692,
+      "n_low": 1776,
+      "balance": 0.28,
+      "repo_medians": {
+        "django/django": 3.0,
+        "microsoft/vscode": 3.0,
+        "scikit-learn/scikit-learn": 3.0
+      }
+    },
+    "GT5_review_duration_hrs": {
+      "field": "review_duration_hours",
+      "n_high": 1234,
+      "n_low": 1234,
+      "balance": 0.5,
+      "repo_medians": {
+        "django/django": 97.61,
+        "microsoft/vscode": 2.84,
+        "scikit-learn/scikit-learn": 145.81
+      }
+    },
+    "GT6_composite": {
+      "field": "composite(total_comments + review_rounds + comment_word_count)",
+      "n_high": 1234,
+      "n_low": 1234,
+      "balance": 0.5
+    }
+  },
+  "results": {
+    "GT1_total_comments": {
+      "f1_mean": 0.6816,
+      "f1_std": 0.0201,
+      "auc_mean": 0.7734,
+      "auc_std": 0.0195,
+      "acc_mean": 0.7111,
+      "per_repo": {
+        "django/django": {
+          "auc_mean": 0.7242,
+          "f1_mean": 0.6568,
+          "n_prs": 468
+        },
+        "microsoft/vscode": {
+          "auc_mean": 0.7151,
+          "f1_mean": 0.6156,
+          "n_prs": 1000
+        },
+        "scikit-learn/scikit-learn": {
+          "auc_mean": 0.8491,
+          "f1_mean": 0.7562,
+          "n_prs": 1000
+        }
+      }
+    },
+    "GT2_review_rounds": {
+      "f1_mean": 0.5712,
+      "f1_std": 0.0199,
+      "auc_mean": 0.7271,
+      "auc_std": 0.0087,
+      "acc_mean": 0.6856,
+      "per_repo": {
+        "django/django": {
+          "auc_mean": 0.7164,
+          "f1_mean": 0.6279,
+          "n_prs": 468
+        },
+        "microsoft/vscode": {
+          "auc_mean": 0.5789,
+          "f1_mean": 0.3508,
+          "n_prs": 1000
+        },
+        "scikit-learn/scikit-learn": {
+          "auc_mean": 0.8086,
+          "f1_mean": 0.6814,
+          "n_prs": 1000
+        }
+      }
+    },
+    "GT3_comment_wordiness": {
+      "f1_mean": 0.6913,
+      "f1_std": 0.0245,
+      "auc_mean": 0.7712,
+      "auc_std": 0.0182,
+      "acc_mean": 0.6994,
+      "per_repo": {
+        "django/django": {
+          "auc_mean": 0.7813,
+          "f1_mean": 0.7072,
+          "n_prs": 468
+        },
+        "microsoft/vscode": {
+          "auc_mean": 0.7084,
+          "f1_mean": 0.6684,
+          "n_prs": 1000
+        },
+        "scikit-learn/scikit-learn": {
+          "auc_mean": 0.8105,
+          "f1_mean": 0.7178,
+          "n_prs": 1000
+        }
+      }
+    },
+    "GT4_participant_count": {
+      "f1_mean": 0.3095,
+      "f1_std": 0.0239,
+      "auc_mean": 0.6558,
+      "auc_std": 0.0287,
+      "acc_mean": 0.7301,
+      "per_repo": {
+        "django/django": {
+          "auc_mean": 0.5905,
+          "f1_mean": 0.1836,
+          "n_prs": 468
+        },
+        "microsoft/vscode": {
+          "auc_mean": 0.5208,
+          "f1_mean": 0.1147,
+          "n_prs": 1000
+        },
+        "scikit-learn/scikit-learn": {
+          "auc_mean": 0.751,
+          "f1_mean": 0.4845,
+          "n_prs": 1000
+        }
+      }
+    },
+    "GT5_review_duration_hrs": {
+      "f1_mean": 0.6422,
+      "f1_std": 0.0088,
+      "auc_mean": 0.7117,
+      "auc_std": 0.0169,
+      "acc_mean": 0.6495,
+      "per_repo": {
+        "django/django": {
+          "auc_mean": 0.7105,
+          "f1_mean": 0.6438,
+          "n_prs": 468
+        },
+        "microsoft/vscode": {
+          "auc_mean": 0.6594,
+          "f1_mean": 0.6232,
+          "n_prs": 1000
+        },
+        "scikit-learn/scikit-learn": {
+          "auc_mean": 0.7936,
+          "f1_mean": 0.73,
+          "n_prs": 1000
+        }
+      }
+    },
+    "GT6_composite": {
+      "f1_mean": 0.6896,
+      "f1_std": 0.0149,
+      "auc_mean": 0.7639,
+      "auc_std": 0.0132,
+      "acc_mean": 0.6949,
+      "per_repo": {
+        "django/django": {
+          "auc_mean": 0.7677,
+          "f1_mean": 0.7163,
+          "n_prs": 468
+        },
+        "microsoft/vscode": {
+          "auc_mean": 0.6948,
+          "f1_mean": 0.6544,
+          "n_prs": 1000
+        },
+        "scikit-learn/scikit-learn": {
+          "auc_mean": 0.8447,
+          "f1_mean": 0.7538,
+          "n_prs": 1000
+        }
+      }
+    }
+  },
+  "best_gt_by_auc": "GT1_total_comments"
+}

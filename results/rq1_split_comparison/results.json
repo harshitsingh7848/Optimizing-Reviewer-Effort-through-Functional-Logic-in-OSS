@@ -1,0 +1,471 @@
+{
+  "experiment": "RQ1 Split Comparison",
+  "dataset": "data/pr_dataset_multi_repo.json",
+  "n_prs": 2468,
+  "splits": {
+    "p50": {
+      "percentile": 50,
+      "n_high": 1234,
+      "n_low": 1234,
+      "balance": {
+        "django/django": {
+          "high": 234,
+          "low": 234,
+          "total": 468
+        },
+        "microsoft/vscode": {
+          "high": 500,
+          "low": 500,
+          "total": 1000
+        },
+        "scikit-learn/scikit-learn": {
+          "high": 500,
+          "low": 500,
+          "total": 1000
+        }
+      },
+      "field_stats": {
+        "total_comments": {
+          "label": "Total comments",
+          "high_avg": 17.853,
+          "low_avg": 2.416,
+          "ratio": 7.39,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "review_rounds": {
+          "label": "Review rounds",
+          "high_avg": 9.079,
+          "low_avg": 1.957,
+          "ratio": 4.639,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "comment_word_count": {
+          "label": "Comment word count",
+          "high_avg": 837.776,
+          "low_avg": 71.932,
+          "ratio": 11.647,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "participant_count": {
+          "label": "Participant count",
+          "high_avg": 3.641,
+          "low_avg": 2.254,
+          "ratio": 1.615,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "review_duration_hours": {
+          "label": "Review duration (hrs)",
+          "high_avg": 637.019,
+          "low_avg": 150.717,
+          "ratio": 4.227,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "additions": {
+          "label": "Lines added",
+          "high_avg": 604.286,
+          "low_avg": 212.216,
+          "ratio": 2.847,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "deletions": {
+          "label": "Lines deleted",
+          "high_avg": 188.978,
+          "low_avg": 91.513,
+          "ratio": 2.065,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "files_changed": {
+          "label": "Files changed",
+          "high_avg": 13.169,
+          "low_avg": 6.923,
+          "ratio": 1.902,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "commit_count": {
+          "label": "Commit count",
+          "high_avg": 10.054,
+          "low_avg": 3.949,
+          "ratio": 2.546,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "cyclomatic_delta_total": {
+          "label": "Cyclomatic complexity \u0394",
+          "high_avg": 5.104,
+          "low_avg": 0.703,
+          "ratio": 7.256,
+          "p_value": 0.0,
+          "significant": true
+        }
+      },
+      "confusion": {
+        "tp": 859,
+        "tn": 902,
+        "fp": 332,
+        "fn": 375
+      },
+      "metrics": {
+        "accuracy": 0.7135,
+        "auc": 0.7779,
+        "f1": 0.7085,
+        "recall": 0.6961
+      }
+    },
+    "p67": {
+      "percentile": 67,
+      "n_high": 815,
+      "n_low": 1653,
+      "balance": {
+        "django/django": {
+          "high": 155,
+          "low": 313,
+          "total": 468
+        },
+        "microsoft/vscode": {
+          "high": 330,
+          "low": 670,
+          "total": 1000
+        },
+        "scikit-learn/scikit-learn": {
+          "high": 330,
+          "low": 670,
+          "total": 1000
+        }
+      },
+      "field_stats": {
+        "total_comments": {
+          "label": "Total comments",
+          "high_avg": 23.456,
+          "low_avg": 3.566,
+          "ratio": 6.577,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "review_rounds": {
+          "label": "Review rounds",
+          "high_avg": 11.721,
+          "low_avg": 2.46,
+          "ratio": 4.765,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "comment_word_count": {
+          "label": "Comment word count",
+          "high_avg": 1128.087,
+          "low_avg": 122.921,
+          "ratio": 9.177,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "participant_count": {
+          "label": "Participant count",
+          "high_avg": 3.85,
+          "low_avg": 2.503,
+          "ratio": 1.538,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "review_duration_hours": {
+          "label": "Review duration (hrs)",
+          "high_avg": 798.726,
+          "low_avg": 194.256,
+          "ratio": 4.112,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "additions": {
+          "label": "Lines added",
+          "high_avg": 750.293,
+          "low_avg": 239.61,
+          "ratio": 3.131,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "deletions": {
+          "label": "Lines deleted",
+          "high_avg": 240.86,
+          "low_avg": 90.638,
+          "ratio": 2.657,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "files_changed": {
+          "label": "Files changed",
+          "high_avg": 15.043,
+          "low_avg": 7.582,
+          "ratio": 1.984,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "commit_count": {
+          "label": "Commit count",
+          "high_avg": 12.472,
+          "low_avg": 4.304,
+          "ratio": 2.898,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "cyclomatic_delta_total": {
+          "label": "Cyclomatic complexity \u0394",
+          "high_avg": 6.837,
+          "low_avg": 0.964,
+          "ratio": 7.09,
+          "p_value": 0.0,
+          "significant": true
+        }
+      },
+      "confusion": {
+        "tp": 394,
+        "tn": 1478,
+        "fp": 175,
+        "fn": 421
+      },
+      "metrics": {
+        "accuracy": 0.7585,
+        "auc": 0.7756,
+        "f1": 0.5694,
+        "recall": 0.4834
+      }
+    },
+    "p75": {
+      "percentile": 75,
+      "n_high": 617,
+      "n_low": 1851,
+      "balance": {
+        "django/django": {
+          "high": 117,
+          "low": 351,
+          "total": 468
+        },
+        "microsoft/vscode": {
+          "high": 250,
+          "low": 750,
+          "total": 1000
+        },
+        "scikit-learn/scikit-learn": {
+          "high": 250,
+          "low": 750,
+          "total": 1000
+        }
+      },
+      "field_stats": {
+        "total_comments": {
+          "label": "Total comments",
+          "high_avg": 27.721,
+          "low_avg": 4.272,
+          "ratio": 6.489,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "review_rounds": {
+          "label": "Review rounds",
+          "high_avg": 13.681,
+          "low_avg": 2.797,
+          "ratio": 4.89,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "comment_word_count": {
+          "label": "Comment word count",
+          "high_avg": 1360.535,
+          "low_avg": 152.961,
+          "ratio": 8.895,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "participant_count": {
+          "label": "Participant count",
+          "high_avg": 4.005,
+          "low_avg": 2.595,
+          "ratio": 1.543,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "review_duration_hours": {
+          "label": "Review duration (hrs)",
+          "high_avg": 913.313,
+          "low_avg": 220.72,
+          "ratio": 4.138,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "additions": {
+          "label": "Lines added",
+          "high_avg": 893.58,
+          "low_avg": 246.475,
+          "ratio": 3.625,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "deletions": {
+          "label": "Lines deleted",
+          "high_avg": 296.196,
+          "low_avg": 88.262,
+          "ratio": 3.356,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "files_changed": {
+          "label": "Files changed",
+          "high_avg": 16.763,
+          "low_avg": 7.807,
+          "ratio": 2.147,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "commit_count": {
+          "label": "Commit count",
+          "high_avg": 14.41,
+          "low_avg": 4.532,
+          "ratio": 3.18,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "cyclomatic_delta_total": {
+          "label": "Cyclomatic complexity \u0394",
+          "high_avg": 7.874,
+          "low_avg": 1.247,
+          "ratio": 6.315,
+          "p_value": 0.0,
+          "significant": true
+        }
+      },
+      "confusion": {
+        "tp": 247,
+        "tn": 1739,
+        "fp": 112,
+        "fn": 370
+      },
+      "metrics": {
+        "accuracy": 0.8047,
+        "auc": 0.786,
+        "f1": 0.5061,
+        "recall": 0.4003
+      }
+    },
+    "p80": {
+      "percentile": 80,
+      "n_high": 494,
+      "n_low": 1974,
+      "balance": {
+        "django/django": {
+          "high": 94,
+          "low": 374,
+          "total": 468
+        },
+        "microsoft/vscode": {
+          "high": 200,
+          "low": 800,
+          "total": 1000
+        },
+        "scikit-learn/scikit-learn": {
+          "high": 200,
+          "low": 800,
+          "total": 1000
+        }
+      },
+      "field_stats": {
+        "total_comments": {
+          "label": "Total comments",
+          "high_avg": 31.634,
+          "low_avg": 4.754,
+          "ratio": 6.654,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "review_rounds": {
+          "label": "Review rounds",
+          "high_avg": 15.431,
+          "low_avg": 3.037,
+          "ratio": 5.08,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "comment_word_count": {
+          "label": "Comment word count",
+          "high_avg": 1568.119,
+          "low_avg": 176.256,
+          "ratio": 8.897,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "participant_count": {
+          "label": "Participant count",
+          "high_avg": 4.095,
+          "low_avg": 2.661,
+          "ratio": 1.539,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "review_duration_hours": {
+          "label": "Review duration (hrs)",
+          "high_avg": 1034.321,
+          "low_avg": 233.593,
+          "ratio": 4.428,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "additions": {
+          "label": "Lines added",
+          "high_avg": 989.069,
+          "low_avg": 262.9,
+          "ratio": 3.762,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "deletions": {
+          "label": "Lines deleted",
+          "high_avg": 347.704,
+          "low_avg": 88.328,
+          "ratio": 3.937,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "files_changed": {
+          "label": "Files changed",
+          "high_avg": 18.437,
+          "low_avg": 7.946,
+          "ratio": 2.32,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "commit_count": {
+          "label": "Commit count",
+          "high_avg": 16.128,
+          "low_avg": 4.718,
+          "ratio": 3.418,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "cyclomatic_delta_total": {
+          "label": "Cyclomatic complexity \u0394",
+          "high_avg": 9.174,
+          "low_avg": 1.334,
+          "ratio": 6.875,
+          "p_value": 0.0,
+          "significant": true
+        }
+      },
+      "confusion": {
+        "tp": 181,
+        "tn": 1890,
+        "fp": 84,
+        "fn": 313
+      },
+      "metrics": {
+        "accuracy": 0.8391,
+        "auc": 0.7943,
+        "f1": 0.4769,
+        "recall": 0.3664
+      }
+    }
+  }
+}

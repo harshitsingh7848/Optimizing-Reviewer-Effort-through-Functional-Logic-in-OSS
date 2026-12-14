@@ -1,0 +1,121 @@
+{
+  "experiment": "RQ1 Label Validation",
+  "dataset": "data/pr_dataset_multi_repo.json",
+  "ground_truth": "GT8 (comments + wordiness) @ p50 per-repo median",
+  "n_prs": 2468,
+  "n_high": 1234,
+  "n_low": 1234,
+  "repo_balance": {
+    "django/django": {
+      "high": 234,
+      "low": 234,
+      "total": 468,
+      "pct_high": 50.0
+    },
+    "microsoft/vscode": {
+      "high": 500,
+      "low": 500,
+      "total": 1000,
+      "pct_high": 50.0
+    },
+    "scikit-learn/scikit-learn": {
+      "high": 500,
+      "low": 500,
+      "total": 1000,
+      "pct_high": 50.0
+    }
+  },
+  "field_comparison": [
+    {
+      "field": "total_comments",
+      "label": "Total comments",
+      "high_avg": 17.853,
+      "low_avg": 2.416,
+      "ratio": 7.39,
+      "p_value": 0.0,
+      "significant": true
+    },
+    {
+      "field": "review_rounds",
+      "label": "Review rounds",
+      "high_avg": 9.079,
+      "low_avg": 1.957,
+      "ratio": 4.639,
+      "p_value": 0.0,
+      "significant": true
+    },
+    {
+      "field": "comment_word_count",
+      "label": "Comment word count",
+      "high_avg": 837.776,
+      "low_avg": 71.932,
+      "ratio": 11.647,
+      "p_value": 0.0,
+      "significant": true
+    },
+    {
+      "field": "participant_count",
+      "label": "Participant count",
+      "high_avg": 3.641,
+      "low_avg": 2.254,
+      "ratio": 1.615,
+      "p_value": 0.0,
+      "significant": true
+    },
+    {
+      "field": "review_duration_hours",
+      "label": "Review duration (hrs)",
+      "high_avg": 637.019,
+      "low_avg": 150.717,
+      "ratio": 4.227,
+      "p_value": 0.0,
+      "significant": true
+    },
+    {
+      "field": "additions",
+      "label": "Lines added",
+      "high_avg": 604.286,
+      "low_avg": 212.216,
+      "ratio": 2.847,
+      "p_value": 0.0,
+      "significant": true
+    },
+    {
+      "field": "deletions",
+      "label": "Lines deleted",
+      "high_avg": 188.978,
+      "low_avg": 91.513,
+      "ratio": 2.065,
+      "p_value": 0.0,
+      "significant": true
+    },
+    {
+      "field": "files_changed",
+      "label": "Files changed",
+      "high_avg": 13.169,
+      "low_avg": 6.923,
+      "ratio": 1.902,
+      "p_value": 0.0,
+      "significant": true
+    },
+    {
+      "field": "commit_count",
+      "label": "Commit count",
+      "high_avg": 10.054,
+      "low_avg": 3.949,
+      "ratio": 2.546,
+      "p_value": 0.0,
+      "significant": true
+    },
+    {
+      "field": "cyclomatic_delta_total",
+      "label": "Cyclomatic complexity \u0394",
+      "high_avg": 5.104,
+      "low_avg": 0.703,
+      "ratio": 7.256,
+      "p_value": 0.0,
+      "significant": true
+    }
+  ],
+  "interpretation": "High-effort PRs have significantly more comments, review rounds, word count, participants, and duration than low-effort PRs. All differences are statistically significant (p < 0.05, Mann-Whitney U). This validates that GT8 labels align with human intuition of reviewer effort."
+}

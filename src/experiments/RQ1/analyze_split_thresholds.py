@@ -1,7 +1,7 @@
 """
 RQ1: Split Comparison — 50/50 vs 67/33 vs 75/25 vs 80/20
 ===========================================================
-Compares how different binarization thresholds affect:
+Compares how different thresholds affect:
   1. Class balance per repo
   2. Signal ratios (high avg ÷ low avg) for all effort fields
   3. Statistical significance (Mann-Whitney U) per split
@@ -12,8 +12,8 @@ Ground truth: GT8 (total_comments + comment_word_count), per-repo percentile
 Outputs (all to separate dirs):
   results/rq1_split_comparison/results.json
   figures/rq1_split_comparison/
-    balance_comparison.png      — class counts per repo × split
-    ratio_comparison.png        — signal ratio heatmap (field × split)
+    balance_comparison.png      — class counts per repo x split
+    ratio_comparison.png        — signal ratio heatmap (field x split)
     cm_p50.png / cm_p67.png / cm_p75.png / cm_p80.png
     metrics_comparison.png      — accuracy / AUC / F1 / recall line chart
 
@@ -40,9 +40,6 @@ from sklearn.metrics import (
 )
 
 
-# ---------------------------------------------------------------------------
-# configuration
-# ---------------------------------------------------------------------------
 
 SPLITS = [50, 67, 75, 80]   # percentile thresholds
 GT8_FIELDS = ["total_comments", "comment_word_count"]
@@ -68,12 +65,8 @@ SPLIT_COLORS = {
 }
 
 
-# ---------------------------------------------------------------------------
-# labeling
-# ---------------------------------------------------------------------------
 
 def binarize_gt8(records, percentile):
-    """Per-repo z-score composite → binarize at given percentile."""
     fields = GT8_FIELDS
     repo_stats = defaultdict(lambda: defaultdict(list))
     for r in records:
@@ -112,9 +105,6 @@ def binarize_gt8(records, percentile):
     return labels
 
 
-# ---------------------------------------------------------------------------
-# CV stitching
-# ---------------------------------------------------------------------------
 
 def build_feature_matrix(records):
     return np.array([
@@ -146,9 +136,6 @@ def stitch_cv(X, y, n_splits=5):
     return all_true, all_pred, all_proba
 
 
-# ---------------------------------------------------------------------------
-# plotting helpers
-# ---------------------------------------------------------------------------
 
 def plot_balance_comparison(split_results, repos, out_path):
     """Grouped bar chart: high/low counts per repo for each split."""
@@ -267,7 +254,6 @@ def plot_cm(cm_array, pct, n_prs, out_path):
 
 
 def plot_metrics_comparison(split_results, out_path):
-    """Line chart: accuracy / AUC / F1 / recall vs split."""
     fig, ax = plt.subplots(figsize=(9, 5))
 
     metric_styles = [
@@ -304,10 +290,6 @@ def plot_metrics_comparison(split_results, out_path):
     print(f"  Saved: {out_path}")
 
 
-# ---------------------------------------------------------------------------
-# main
-# ---------------------------------------------------------------------------
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", default="data/pr_dataset_multi_repo.json")
@@ -330,22 +312,18 @@ def main():
 
     split_results = {}
 
-    print(f"{'='*75}")
     print(f"{'Split':>6}  {'n_high':>7} {'n_low':>7}  {'Acc':>6} {'AUC':>6} {'F1':>6} {'Recall':>7}")
-    print("-" * 75)
 
     for pct in SPLITS:
         labels = binarize_gt8(records, pct)
         n_high = int(labels.sum())
         n_low  = n_prs - n_high
 
-        # --- class balance per repo ---
         repo_bal = defaultdict(lambda: {"high": 0, "low": 0, "total": 0})
         for r, l in zip(records, labels):
             repo_bal[r["repo"]]["high"   if l == 1 else "low"] += 1
             repo_bal[r["repo"]]["total"] += 1
 
-        # --- field comparison stats ---
         high_prs = [r for r, l in zip(records, labels) if l == 1]
         low_prs  = [r for r, l in zip(records, labels) if l == 0]
 
@@ -366,7 +344,6 @@ def main():
                 "significant": bool(pval < 0.05),
             }
 
-        # --- confusion matrix ---
         true_y, pred_y, proba_y = stitch_cv(X, labels, n_splits=args.folds)
         cm = confusion_matrix(true_y, pred_y)
         tn, fp, fn, tp = cm.ravel()
@@ -396,14 +373,11 @@ def main():
             },
             "cm_array": cm.tolist(),
         }
-
-        # per-split CM plot
         plot_cm(cm, pct, n_prs,
                 os.path.join(args.figdir, f"cm_p{pct}.png"))
 
     print()
 
-    # --- figures ---
     print("Generating comparison figures ...")
     plot_balance_comparison(
         split_results, repos,
@@ -417,21 +391,19 @@ def main():
         split_results,
         os.path.join(args.figdir, "metrics_comparison.png"))
 
-    # --- print ratio table ---
-    print(f"\n{'='*75}")
+
     print("Signal ratios (high avg ÷ low avg) across splits:")
-    print(f"{'='*75}")
+
     header = f"  {'Field':<28}" + "".join(f"  p{p:>2}" for p in SPLITS)
     print(header)
-    print("-" * 75)
+
     for field, label in CHECK_FIELDS:
         row = f"  {label:<28}"
         for pct in SPLITS:
             row += f"  {split_results[pct]['field_stats'][field]['ratio']:>5.1f}×"
         print(row)
 
-    # --- save JSON ---
-    # strip cm_array (not needed in JSON output)
+
     out = {}
     for pct, res in split_results.items():
         r = dict(res)

@@ -40,18 +40,12 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import confusion_matrix
 
-
-# ---------------------------------------------------------------------------
-# config
-# ---------------------------------------------------------------------------
+ 
 
 SPLITS = [50, 60, 70, 80]
 GT8_FIELDS = ["total_comments", "comment_word_count"]
 
 
-# ---------------------------------------------------------------------------
-# helpers
-# ---------------------------------------------------------------------------
 
 def binarize_gt8(records, percentile):
     fields = GT8_FIELDS
@@ -126,9 +120,6 @@ def jaccard(set_a, set_b):
     return inter / union if union > 0 else 0.0
 
 
-# ---------------------------------------------------------------------------
-# plotting
-# ---------------------------------------------------------------------------
 
 def plot_overlap_heatmap(split_sets, error_type, out_path):
     """Heatmap of Jaccard similarity between error sets across splits."""
@@ -183,8 +174,7 @@ def plot_error_persistence(split_sets, out_path):
         base_set = split_sets[base][etype]
         base_n   = len(base_set)
 
-        # stacked bars: how many p50 errors persist at each threshold,
-        # and how many NEW errors appear
+
         persist_counts = []
         new_counts     = []
         gone_counts    = []
@@ -207,7 +197,6 @@ def plot_error_persistence(split_sets, out_path):
         b2 = ax.bar(x, new_counts, w, bottom=persist_counts,
                     label="New errors (not in p50)", color="#95A5A6", alpha=0.8)
 
-        # annotate: % of p50 errors that persist
         for i, (p, tot) in enumerate(zip(persist_counts, total_counts)):
             pct_persist = p / base_n * 100 if base_n > 0 else 0
             ax.text(i, tot + 8, f"{pct_persist:.0f}%\nof p50\nerrors",
@@ -278,9 +267,7 @@ def plot_consistent_errors(records, always_wrong, always_fp, always_fn, out_path
     print(f"  Saved: {out_path}")
 
 
-# ---------------------------------------------------------------------------
-# main
-# ---------------------------------------------------------------------------
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -301,15 +288,15 @@ def main():
 
     X = build_X(records)
 
-    # collect per-PR error sets for each split
-    split_sets   = {}   # pct -> {fp: set of idx, fn: set, tp: set, tn: set}
-    split_labels = {}   # pct -> true label array
+    
+    split_sets   = {}   
+    split_labels = {}   
 
-    print(f"{'='*65}")
+
     print(f"Running 5-fold CV at each split ...")
-    print(f"{'='*65}")
+
     print(f"{'Split':>6}  {'n_high':>7} {'n_low':>7}  {'FP':>6} {'FN':>6} {'TP':>6} {'TN':>6}")
-    print("-" * 65)
+
 
     for pct in SPLITS:
         labels = binarize_gt8(records, pct)
@@ -326,8 +313,6 @@ def main():
         print(f"  p{pct:>2}  {labels.sum():>7} {n_prs-int(labels.sum()):>7}  "
               f"{len(fp_set):>6} {len(fn_set):>6} {len(tp_set):>6} {len(tn_set):>6}")
 
-    # --- Jaccard tables ---
-    print(f"\n{'='*65}")
     print("Jaccard overlap of FP sets:")
     print(f"{'':>8}" + "".join(f"  p{p:>2}" for p in SPLITS))
     for p1 in SPLITS:
@@ -344,9 +329,8 @@ def main():
             row += f"  {jaccard(split_sets[p1]['fn'], split_sets[p2]['fn']):.2f}"
         print(row)
 
-    # --- persistence from p50 ---
     base = 50
-    print(f"\n{'='*65}")
+
     print(f"Error persistence from p{base}:")
     print(f"{'':>8}" + "".join(f"  p{p:>2}" for p in SPLITS))
     for etype, elabel in [("fp", "FP"), ("fn", "FN")]:
@@ -358,22 +342,16 @@ def main():
             row += f"  {persist:>4} ({persist/len(base_set)*100:.0f}%)" if base_set else "  N/A"
         print(row)
 
-    # --- PRs wrong at ALL splits ---
-    # A PR can only be "always wrong" if it's eligible at all splits.
-    # FP: labeled low at ALL splits AND predicted high at ALL splits.
-    # FN: labeled high at ALL splits AND predicted low at ALL splits.
     always_fp = split_sets[SPLITS[0]]["fp"].copy()
     always_fn = split_sets[SPLITS[0]]["fn"].copy()
     for pct in SPLITS[1:]:
         always_fp &= split_sets[pct]["fp"]
         always_fn &= split_sets[pct]["fn"]
 
-    print(f"\n{'='*65}")
     print(f"PRs wrong at ALL splits ({SPLITS[0]}–{SPLITS[-1]}):")
     print(f"  Always FP (never high-effort but always flagged): {len(always_fp)}")
     print(f"  Always FN (always high-effort but always missed): {len(always_fn)}")
 
-    # show sample always-FN PRs (the model's true blind spots)
     if always_fn:
         print(f"\n  Sample always-FN PRs (missed at every threshold):")
         sample = sorted(always_fn)[:10]
@@ -384,7 +362,7 @@ def main():
                   f"rounds={r.get('review_rounds',0)}  "
                   f"additions={r.get('additions',0)}")
 
-    # --- plots ---
+
     print(f"\nGenerating figures ...")
     plot_overlap_heatmap(split_sets, "fp",
                          os.path.join(args.figdir, "fp_overlap_heatmap.png"))
@@ -395,7 +373,6 @@ def main():
     plot_consistent_errors(records, always_fp | always_fn, always_fp, always_fn,
                            os.path.join(args.figdir, "consistent_errors.png"))
 
-    # --- save JSON ---
     out = {
         "experiment": "RQ1 Error Overlap",
         "dataset": args.dataset,

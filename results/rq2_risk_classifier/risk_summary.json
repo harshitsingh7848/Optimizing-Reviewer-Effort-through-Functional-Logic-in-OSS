@@ -1,0 +1,91 @@
+{
+  "experiment": "RQ2 Business Risk Classifier",
+  "dataset": "data/pr_dataset_multi_repo.json",
+  "n_prs": 2468,
+  "classifier": "keyword/regex on title + body + diff",
+  "risk_distribution": {
+    "bug_fix": 1327,
+    "security": 48,
+    "unknown": 777,
+    "feature": 105,
+    "breaking_change": 94,
+    "maintenance": 117
+  },
+  "risk_effort_matrix": {
+    "security": {
+      "low": 21,
+      "high": 27
+    },
+    "breaking_change": {
+      "low": 60,
+      "high": 34
+    },
+    "bug_fix": {
+      "low": 637,
+      "high": 690
+    },
+    "feature": {
+      "low": 46,
+      "high": 59
+    },
+    "maintenance": {
+      "low": 68,
+      "high": 49
+    },
+    "unknown": {
+      "low": 402,
+      "high": 375
+    }
+  },
+  "statistical_tests": [
+    {
+      "risk_type": "security",
+      "n": 48,
+      "median_effort": -0.3671,
+      "p_value": 0.231464,
+      "significant": false
+    },
+    {
+      "risk_type": "breaking_change",
+      "n": 94,
+      "median_effort": -0.7574,
+      "p_value": 0.032537,
+      "significant": true
+    },
+    {
+      "risk_type": "bug_fix",
+      "n": 1327,
+      "median_effort": -0.5148,
+      "p_value": 0.165255,
+      "significant": false
+    },
+    {
+      "risk_type": "feature",
+      "n": 105,
+      "median_effort": -0.2531,
+      "p_value": 0.040647,
+      "significant": true
+    },
+    {
+      "risk_type": "maintenance",
+      "n": 117,
+      "median_effort": -0.6596,
+      "p_value": 0.550102,
+      "significant": false
+    },
+    {
+      "risk_type": "unknown",
+      "n": 777,
+      "median_effort": -0.5811,
+      "p_value": 0.11399,
+      "significant": false
+    }
+  ],
+  "priority_quadrants": {
+    "high_risk_high_effort": 61,
+    "high_risk_low_effort": 81,
+    "low_risk_high_effort": 1173,
+    "low_risk_low_effort": 1153
+  },
+  "interpretation": "Security and breaking-change PRs should be reviewed immediately regardless of effort. Bug fixes tend to have higher effort than maintenance PRs. The 2D matrix (risk \u00d7 effort) provides a prioritization framework: high-risk + high-effort = urgent; low-risk + low-effort = batch."
+}

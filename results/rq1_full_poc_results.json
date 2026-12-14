@@ -1,0 +1,356 @@
+{
+  "experiment": "RQ1 Full POC",
+  "dataset": "data/pr_dataset_multi_repo.json",
+  "n_prs": 2468,
+  "repos": {
+    "django/django": 468,
+    "microsoft/vscode": 1000,
+    "scikit-learn/scikit-learn": 1000
+  },
+  "best_gt": "GT8_c1+c3",
+  "best_gt_label": "GT8: Comments+Wordiness",
+  "part1_gt_comparison": {
+    "GT1_comments": {
+      "f1_mean": 0.6816,
+      "f1_std": 0.0201,
+      "auc_mean": 0.7734,
+      "auc_std": 0.0195,
+      "acc_mean": 0.7111,
+      "n_high": 1177,
+      "n_low": 1291,
+      "balance": 0.477
+    },
+    "GT2_rounds": {
+      "f1_mean": 0.5712,
+      "f1_std": 0.0199,
+      "auc_mean": 0.7271,
+      "auc_std": 0.0087,
+      "acc_mean": 0.6856,
+      "n_high": 1018,
+      "n_low": 1450,
+      "balance": 0.412
+    },
+    "GT3_wordiness": {
+      "f1_mean": 0.6913,
+      "f1_std": 0.0245,
+      "auc_mean": 0.7712,
+      "auc_std": 0.0182,
+      "acc_mean": 0.6994,
+      "n_high": 1233,
+      "n_low": 1235,
+      "balance": 0.5
+    },
+    "GT4_participants": {
+      "f1_mean": 0.3095,
+      "f1_std": 0.0239,
+      "auc_mean": 0.6558,
+      "auc_std": 0.0287,
+      "acc_mean": 0.7301,
+      "n_high": 692,
+      "n_low": 1776,
+      "balance": 0.28
+    },
+    "GT5_duration": {
+      "f1_mean": 0.6422,
+      "f1_std": 0.0088,
+      "auc_mean": 0.7117,
+      "auc_std": 0.0169,
+      "acc_mean": 0.6495,
+      "n_high": 1234,
+      "n_low": 1234,
+      "balance": 0.5
+    },
+    "GT6_c1+c2+c3": {
+      "f1_mean": 0.6896,
+      "f1_std": 0.0149,
+      "auc_mean": 0.7639,
+      "auc_std": 0.0132,
+      "acc_mean": 0.6949,
+      "n_high": 1234,
+      "n_low": 1234,
+      "balance": 0.5
+    },
+    "GT7_c1+c2": {
+      "f1_mean": 0.6755,
+      "f1_std": 0.0124,
+      "auc_mean": 0.7614,
+      "auc_std": 0.0149,
+      "acc_mean": 0.6872,
+      "n_high": 1220,
+      "n_low": 1248,
+      "balance": 0.494
+    },
+    "GT8_c1+c3": {
+      "f1_mean": 0.7084,
+      "f1_std": 0.0205,
+      "auc_mean": 0.7785,
+      "auc_std": 0.0221,
+      "acc_mean": 0.7135,
+      "n_high": 1234,
+      "n_low": 1234,
+      "balance": 0.5
+    },
+    "GT9_c1+c2+c3+c5": {
+      "f1_mean": 0.6928,
+      "f1_std": 0.0155,
+      "auc_mean": 0.7637,
+      "auc_std": 0.0149,
+      "acc_mean": 0.6994,
+      "n_high": 1234,
+      "n_low": 1234,
+      "balance": 0.5
+    }
+  },
+  "part2_features": {
+    "structural_8": {
+      "f1_mean": 0.6816,
+      "f1_std": 0.0201,
+      "auc_mean": 0.7734,
+      "auc_std": 0.0195,
+      "acc_mean": 0.7111
+    },
+    "full_11": {
+      "f1_mean": 0.8908,
+      "f1_std": 0.0147,
+      "auc_mean": 0.9696,
+      "auc_std": 0.0061,
+      "acc_mean": 0.8971
+    },
+    "delta_auc": 0.1962
+  },
+  "part3_cross_repo": {
+    "django/django": {
+      "auc": 0.9702,
+      "f1": 0.9214,
+      "n_test": 468,
+      "n_train": 2000
+    },
+    "microsoft/vscode": {
+      "auc": 0.9458,
+      "f1": 0.7167,
+      "n_test": 1000,
+      "n_train": 1468
+    },
+    "scikit-learn/scikit-learn": {
+      "auc": 0.9645,
+      "f1": 0.8898,
+      "n_test": 1000,
+      "n_train": 1468
+    }
+  },
+  "part4_feature_importance": {
+    "body_word_count": 0.0421,
+    "additions": 0.0634,
+    "deletions": 0.0363,
+    "files_changed": 0.0388,
+    "commit_count": 0.0486,
+    "cyclomatic_delta_total": 0.0153,
+    "max_nesting_depth": 0.0159,
+    "logic_density_total": 0.0255,
+    "participant_count": 0.0787,
+    "comment_word_count": 0.4421,
+    "review_rounds": 0.1935
+  },
+  "part5_top20_ranked": [
+    {
+      "rank": 1,
+      "pr_number": 21277,
+      "repo": "django/django",
+      "title": "Fixed #37097 -- Made Query.clear_ordering() clear ordering on combined queries also.",
+      "total_comments": 22,
+      "review_rounds": 14,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 2,
+      "pr_number": 29978,
+      "repo": "scikit-learn/scikit-learn",
+      "title": "ENH add support for Array API to `mean_pinball_loss` and `explained_variance_score`",
+      "total_comments": 17,
+      "review_rounds": 9,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 3,
+      "pr_number": 30023,
+      "repo": "scikit-learn/scikit-learn",
+      "title": "FIX handle aliases in displays when used as default and provided by user",
+      "total_comments": 45,
+      "review_rounds": 18,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 4,
+      "pr_number": 21209,
+      "repo": "django/django",
+      "title": "Fixed #36300 -- Restored the semantic where RemoteUserMiddleware.header corresponds to request.META under ASGI.",
+      "total_comments": 14,
+      "review_rounds": 11,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 5,
+      "pr_number": 341597,
+      "repo": "microsoft/vscode",
+      "title": "Canvases: UI for opening Canvases from Editor Window",
+      "total_comments": 11,
+      "review_rounds": 5,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 6,
+      "pr_number": 341666,
+      "repo": "microsoft/vscode",
+      "title": "sessions: add a Run in the cloud switch to the automation dialog",
+      "total_comments": 10,
+      "review_rounds": 1,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 7,
+      "pr_number": 20538,
+      "repo": "django/django",
+      "title": "Fixed #36865 -- Removed casting from exact lookups in admin searches.",
+      "total_comments": 20,
+      "review_rounds": 14,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 8,
+      "pr_number": 20466,
+      "repo": "django/django",
+      "title": "Fixed #36639 -- Added CI step to run makemigrations --check against test models.",
+      "total_comments": 25,
+      "review_rounds": 13,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 9,
+      "pr_number": 341648,
+      "repo": "microsoft/vscode",
+      "title": "Fix customization marketplace sign-in",
+      "total_comments": 9,
+      "review_rounds": 3,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 10,
+      "pr_number": 341614,
+      "repo": "microsoft/vscode",
+      "title": "agentHost: expose remote Host Settings",
+      "total_comments": 4,
+      "review_rounds": 3,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 11,
+      "pr_number": 341688,
+      "repo": "microsoft/vscode",
+      "title": "Agent host: read Auto tiers from runtime models.list behind chat.copilot.dynamicAutoTiers.enabled",
+      "total_comments": 31,
+      "review_rounds": 16,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 12,
+      "pr_number": 20461,
+      "repo": "django/django",
+      "title": "Fixed #36822 -- Added parameter limit for PostgreSQL with server-side binding.",
+      "total_comments": 24,
+      "review_rounds": 12,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 13,
+      "pr_number": 341697,
+      "repo": "microsoft/vscode",
+      "title": "chat: start cloud sandbox sessions from a draft participant like the cloud agent",
+      "total_comments": 15,
+      "review_rounds": 8,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 14,
+      "pr_number": 33704,
+      "repo": "scikit-learn/scikit-learn",
+      "title": "DOC Financial supporters",
+      "total_comments": 63,
+      "review_rounds": 29,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 15,
+      "pr_number": 33709,
+      "repo": "scikit-learn/scikit-learn",
+      "title": "MNT DecisionBoundaryDisplay: change default colors and sampling",
+      "total_comments": 34,
+      "review_rounds": 23,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 16,
+      "pr_number": 33623,
+      "repo": "scikit-learn/scikit-learn",
+      "title": "Always try to use dlpack-capable `move_to` for NumPy conversions and only use `_convert_to_numpy` as a fallback",
+      "total_comments": 10,
+      "review_rounds": 7,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 17,
+      "pr_number": 344258,
+      "repo": "microsoft/vscode",
+      "title": "chat: add copy actions for images",
+      "total_comments": 8,
+      "review_rounds": 5,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 18,
+      "pr_number": 344139,
+      "repo": "microsoft/vscode",
+      "title": "Connect editor windows to workspace-configured remote agent hosts",
+      "total_comments": 8,
+      "review_rounds": 8,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 19,
+      "pr_number": 33565,
+      "repo": "scikit-learn/scikit-learn",
+      "title": "FIX Expose `cond` of lstsq solver as `tol` in `LinearRegression`",
+      "total_comments": 8,
+      "review_rounds": 9,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 20,
+      "pr_number": 344017,
+      "repo": "microsoft/vscode",
+      "title": "Agent Host: hand in-flight HydraFusion workflow to the steering turn",
+      "total_comments": 20,
+      "review_rounds": 12,
+      "effort_label": 1,
+      "priority_score": 1.0
+    }
+  ]
+}

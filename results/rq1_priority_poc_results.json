@@ -1,0 +1,548 @@
+{
+  "experiment": "RQ1 POC \u2014 PR Prioritization",
+  "ground_truth": "per-project median binarization of total_comments",
+  "model": "Random Forest (n_estimators=100, random_state=42)",
+  "cv_folds": 5,
+  "repo_medians": {
+    "django/django": 7.0,
+    "microsoft/vscode": 3.0,
+    "scikit-learn/scikit-learn": 6.5
+  },
+  "label_distribution": {
+    "high_effort": 1177,
+    "low_effort": 1291
+  },
+  "baseline_code_only": {
+    "features": [
+      "body_word_count",
+      "additions",
+      "deletions",
+      "files_changed",
+      "commit_count",
+      "cyclomatic_delta_total",
+      "max_nesting_depth",
+      "logic_density_total"
+    ],
+    "n_features": 8,
+    "cv_summary": {
+      "f1_high_mean": 0.6816,
+      "f1_high_std": 0.0201,
+      "f1_macro_mean": 0.7084,
+      "accuracy_mean": 0.7111,
+      "auc_mean": 0.7734,
+      "auc_std": 0.0195
+    },
+    "cv_fold_details": [
+      {
+        "fold": 1,
+        "f1_high": 0.6889,
+        "f1_macro": 0.7143,
+        "accuracy": 0.7166,
+        "auc": 0.775
+      },
+      {
+        "fold": 2,
+        "f1_high": 0.7011,
+        "f1_macro": 0.7177,
+        "accuracy": 0.7186,
+        "auc": 0.7945
+      },
+      {
+        "fold": 3,
+        "f1_high": 0.6434,
+        "f1_macro": 0.6848,
+        "accuracy": 0.6903,
+        "auc": 0.7367
+      },
+      {
+        "fold": 4,
+        "f1_high": 0.6928,
+        "f1_macro": 0.7126,
+        "accuracy": 0.714,
+        "auc": 0.7781
+      },
+      {
+        "fold": 5,
+        "f1_high": 0.6818,
+        "f1_macro": 0.7127,
+        "accuracy": 0.716,
+        "auc": 0.7826
+      }
+    ]
+  },
+  "baseline_plus_tfidf": {
+    "features": "8 code/SN + 100 TF-IDF terms",
+    "n_features": 108,
+    "tfidf_top_terms": [
+      "tfidf:add",
+      "tfidf:agent",
+      "tfidf:agenthost",
+      "tfidf:agenthost test",
+      "tfidf:ai",
+      "tfidf:branch",
+      "tfidf:browser",
+      "tfidf:build",
+      "tfidf:change",
+      "tfidf:changed",
+      "tfidf:changes",
+      "tfidf:chat",
+      "tfidf:chat test",
+      "tfidf:check",
+      "tfidf:client",
+      "tfidf:code",
+      "tfidf:com",
+      "tfidf:com microsoft",
+      "tfidf:contrib",
+      "tfidf:contrib chat"
+    ],
+    "cv_summary": {
+      "f1_high_mean": 0.668,
+      "f1_high_std": 0.0116,
+      "f1_macro_mean": 0.6949,
+      "accuracy_mean": 0.6973,
+      "auc_mean": 0.7794,
+      "auc_std": 0.0123
+    },
+    "cv_fold_details": [
+      {
+        "fold": 1,
+        "f1_high": 0.6787,
+        "f1_macro": 0.7076,
+        "accuracy": 0.7105,
+        "auc": 0.7779
+      },
+      {
+        "fold": 2,
+        "f1_high": 0.6667,
+        "f1_macro": 0.6939,
+        "accuracy": 0.6964,
+        "auc": 0.7849
+      },
+      {
+        "fold": 3,
+        "f1_high": 0.6462,
+        "f1_macro": 0.672,
+        "accuracy": 0.6741,
+        "auc": 0.759
+      },
+      {
+        "fold": 4,
+        "f1_high": 0.6726,
+        "f1_macro": 0.6977,
+        "accuracy": 0.6998,
+        "auc": 0.7968
+      },
+      {
+        "fold": 5,
+        "f1_high": 0.6756,
+        "f1_macro": 0.7033,
+        "accuracy": 0.7059,
+        "auc": 0.7786
+      }
+    ],
+    "delta_auc_vs_baseline": 0.006,
+    "delta_f1_vs_baseline": -0.0136
+  },
+  "ranked_pr_list": [
+    {
+      "rank": 1,
+      "pr_number": 34832,
+      "title": "ENH Add categorical support for the forests",
+      "total_comments": 39,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 2,
+      "pr_number": 33533,
+      "title": "[Callbacks] ENH Add callback support to `BaseSearchCV`",
+      "total_comments": 93,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 3,
+      "pr_number": 33015,
+      "title": "FIX `predict` to also use `multiclass_colors` in DecisionBoundaryDisplay",
+      "total_comments": 91,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 4,
+      "pr_number": 32229,
+      "title": "FEA Add support for arbitrary metrics and informative initialization to MDS",
+      "total_comments": 26,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 5,
+      "pr_number": 31790,
+      "title": "ENH Add clip parameter to MaxAbsScaler",
+      "total_comments": 29,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 6,
+      "pr_number": 31580,
+      "title": "ENH Add array API for PolynomialFeatures",
+      "total_comments": 39,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 7,
+      "pr_number": 30763,
+      "title": "ENH: Display parameters in HTML representation",
+      "total_comments": 103,
+      "effort_label": 1,
+      "priority_score": 1.0
+    },
+    {
+      "rank": 8,
+      "pr_number": 18303,
+      "title": "Fixed #35530 -- Deprecated request.user fallback in auth.login.",
+      "total_comments": 26,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 9,
+      "pr_number": 341682,
+      "title": "agentHost: apply managed model defaults without locking choices",
+      "total_comments": 15,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 10,
+      "pr_number": 35110,
+      "title": "ENH add solver option auto to LogisticRegression and other GLMs",
+      "total_comments": 21,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 11,
+      "pr_number": 35095,
+      "title": "ENH Auto-requesting `sample_weight` on meta-estimators that also consume it",
+      "total_comments": 21,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 12,
+      "pr_number": 34966,
+      "title": "ENH Auto-requesting `sample_weight` on pure consumers",
+      "total_comments": 28,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 13,
+      "pr_number": 34377,
+      "title": "ENH Newton-CD part 5: add NewtonCDGramSolver for L1-penalized GLMs",
+      "total_comments": 42,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 14,
+      "pr_number": 34092,
+      "title": "MNT Deprecate `multiclass_colors` in favour of `label_colors` in `DecisionBoundaryDisplay`",
+      "total_comments": 16,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 15,
+      "pr_number": 33664,
+      "title": "[Callbacks] FIX remove the estimator attribute in `CallbackContext`",
+      "total_comments": 19,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 16,
+      "pr_number": 33348,
+      "title": "FEA Add array API support for PoissonRegressor with LBFGS",
+      "total_comments": 52,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 17,
+      "pr_number": 33202,
+      "title": "FIX `n_classes` in DecisionBoundaryDisplay with custom estimators",
+      "total_comments": 18,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 18,
+      "pr_number": 32778,
+      "title": "FIX Correct the formulation of `alpha` in `SGDOneClassSVM`",
+      "total_comments": 69,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 19,
+      "pr_number": 32755,
+      "title": "TST Add common test for mixed array API inputs for metrics",
+      "total_comments": 165,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 20,
+      "pr_number": 32659,
+      "title": "DEP parameter penalty in LogisticRegression and LogisticRegressionCV",
+      "total_comments": 55,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 21,
+      "pr_number": 32422,
+      "title": "FEA Add array API support for brier_score_loss, log_loss, d2_brier_score and d2_log_loss_score",
+      "total_comments": 50,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 22,
+      "pr_number": 32246,
+      "title": "FEA Add array API support for temperature scaling in CalibratedClassifierCV",
+      "total_comments": 47,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 23,
+      "pr_number": 32119,
+      "title": "FEA Add support for missing values in tree estimators with `criterion=\"absolute_error\"` by greatly simplifying the logic",
+      "total_comments": 220,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 24,
+      "pr_number": 31829,
+      "title": "Add `move_to` function to convert array namespace and device to namespace and device",
+      "total_comments": 129,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 25,
+      "pr_number": 31190,
+      "title": "ENH Add Array API compatibility to Binarizer",
+      "total_comments": 12,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 26,
+      "pr_number": 31068,
+      "title": "FEA add temperature scaling to `CalibratedClassifierCV`",
+      "total_comments": 158,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 27,
+      "pr_number": 30399,
+      "title": "ENH add `from_cv_results` in `RocCurveDisplay` (single `RocCurveDisplay`)",
+      "total_comments": 177,
+      "effort_label": 1,
+      "priority_score": 0.99
+    },
+    {
+      "rank": 28,
+      "pr_number": 17910,
+      "title": "Fixed #35189 -- Render admin collapsible fieldsets with <details>.",
+      "total_comments": 88,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 29,
+      "pr_number": 342624,
+      "title": "sessions: move chats and sessions by drag and drop in the sessions list",
+      "total_comments": 6,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 30,
+      "pr_number": 341293,
+      "title": "agentHost: record the default chat role instead of reading the default chat URI shape",
+      "total_comments": 4,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 31,
+      "pr_number": 340461,
+      "title": "sessions: Enable terminal sandboxing in Dev Containers",
+      "total_comments": 12,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 32,
+      "pr_number": 34412,
+      "title": "ENH add Array API to newton-cg in LogisticRegression",
+      "total_comments": 36,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 33,
+      "pr_number": 32845,
+      "title": "ENH/FIX: make coordinate descent solver converge for ridge regression",
+      "total_comments": 10,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 34,
+      "pr_number": 32644,
+      "title": "FEA Add array API support for LogisticRegression with LBFGS",
+      "total_comments": 249,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 35,
+      "pr_number": 32538,
+      "title": "PERF: support multiple percentile ranks in input of `_weighted_percentile`",
+      "total_comments": 21,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 36,
+      "pr_number": 32497,
+      "title": "FEA Add array API support for GaussianNB",
+      "total_comments": 19,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 37,
+      "pr_number": 32114,
+      "title": "DEP start deprecation of attributes in LogisticRegressionCV",
+      "total_comments": 12,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 38,
+      "pr_number": 32024,
+      "title": "DOC Rework Decision boundary of semi-supervised methods example",
+      "total_comments": 17,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 39,
+      "pr_number": 31177,
+      "title": "Enable config setting `sparse_interface` to control sparray and spmatrix creation",
+      "total_comments": 84,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 40,
+      "pr_number": 30878,
+      "title": "ENH: Make roc_curve array API compatible",
+      "total_comments": 111,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 41,
+      "pr_number": 30730,
+      "title": "ENH: improve validation for SGD models to accept l1_ratio=None when penalty is not `elasticnet`",
+      "total_comments": 15,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 42,
+      "pr_number": 30187,
+      "title": "FIX Check and correct the input_tags.sparse flag",
+      "total_comments": 93,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 43,
+      "pr_number": 30179,
+      "title": "FEAT rfecv: add support and ranking for each cv and step",
+      "total_comments": 14,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 44,
+      "pr_number": 30152,
+      "title": "MAINT rename `base_estimator` in `_BaseChain` subclasses",
+      "total_comments": 81,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 45,
+      "pr_number": 30137,
+      "title": "Check sample weight equivalence on sparse data",
+      "total_comments": 26,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 46,
+      "pr_number": 29978,
+      "title": "ENH add support for Array API to `mean_pinball_loss` and `explained_variance_score`",
+      "total_comments": 17,
+      "effort_label": 1,
+      "priority_score": 0.98
+    },
+    {
+      "rank": 47,
+      "pr_number": 19063,
+      "title": "Fixed #35959 -- Reused password hashing rendering in display_for_field.",
+      "total_comments": 15,
+      "effort_label": 1,
+      "priority_score": 0.97
+    },
+    {
+      "rank": 48,
+      "pr_number": 18966,
+      "title": "Fixed #35581 -- Updated django.core.mail to Python's modern email API.",
+      "total_comments": 60,
+      "effort_label": 1,
+      "priority_score": 0.97
+    },
+    {
+      "rank": 49,
+      "pr_number": 18361,
+      "title": "Fixed #35444 -- Added generic support for Aggregate.order_by",
+      "total_comments": 128,
+      "effort_label": 1,
+      "priority_score": 0.97
+    },
+    {
+      "rank": 50,
+      "pr_number": 14378,
+      "title": "Fixed #32738 -- Deprecated `django.utils.datetime_safe` module.",
+      "total_comments": 14,
+      "effort_label": 1,
+      "priority_score": 0.97
+    }
+  ]
+}
