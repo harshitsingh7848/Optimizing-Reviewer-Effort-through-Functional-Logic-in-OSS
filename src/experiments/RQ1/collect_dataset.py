@@ -23,6 +23,9 @@ Usage:
         --per_repo 1000 \\
         --out data/pr_dataset_multi_repo.json
 
+Date range (RQ3, Task 24): add --merged_from 2025-01-01 --merged_to 2025-06-30
+--checkpoint_tag _2025h1 to collect PRs merged in that range only.
+
 Estimated time: ~90 min for 3 repos × 1000 PRs
   (3 API calls/PR for social features + ~2 calls for files/details = ~5 calls/PR
    at 0.5s sleep = ~2500s per repo)
@@ -290,8 +293,14 @@ def fetch_social_features(pr_number: int, repo: str) -> dict:
 # per-repo collection
 # ---------------------------------------------------------------------------
 
-def collect_repo(repo: str, target: int, checkpoint_path: str) -> list:
-    """Collect `target` valid PRs from `repo`, resuming from checkpoint."""
+def collect_repo(repo: str, target: int, checkpoint_path: str,
+                 merged_from: str = None, merged_to: str = None) -> list:
+    """Collect `target` valid PRs from `repo`, resuming from checkpoint.
+
+    With merged_from / merged_to (YYYY-MM-DD), only PRs merged in that range are
+    kept. PRs are listed newest first; PRs created after merged_to are skipped
+    without extra API calls, and listing stops once PRs were created more than
+    90 days before merged_from (older ones cannot have merged in the range)."""
 
     # resume
     try:
@@ -324,9 +333,21 @@ def collect_repo(repo: str, target: int, checkpoint_path: str) -> list:
         page += 1
         time.sleep(0.5)
 
+        if merged_from and batch and \
+                batch[-1]["created_at"][:10] < (datetime.date.fromisoformat(merged_from)
+                                                - datetime.timedelta(days=90)).isoformat():
+            stop_after_batch = True
+        else:
+            stop_after_batch = False
+
         for pr in batch:
             if len(results) >= target:
                 break
+            if merged_to and pr["created_at"][:10] > merged_to:
+                continue
+            if merged_from and pr.get("merged_at") and \
+                    not (merged_from <= pr["merged_at"][:10] <= (merged_to or "9999")):
+                skipped += 1; continue
 
             if pr["id"] in done_ids:
                 continue
@@ -405,6 +426,10 @@ def collect_repo(repo: str, target: int, checkpoint_path: str) -> list:
 
             time.sleep(0.5)
 
+        if stop_after_batch:
+            print(f"  Reached PRs created long before {merged_from}; stopping")
+            break
+
     # final checkpoint for this repo
     with open(checkpoint_path, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
@@ -443,6 +468,19 @@ def main():
         default="data",
         help="Directory to store per-repo checkpoint files",
     )
+    parser.add_argument(
+        "--merged_from", default=None,
+        help="Only keep PRs merged on or after this date (YYYY-MM-DD)",
+    )
+    parser.add_argument(
+        "--merged_to", default=None,
+        help="Only keep PRs merged on or before this date (YYYY-MM-DD)",
+    )
+    parser.add_argument(
+        "--checkpoint_tag", default="",
+        help="Suffix for checkpoint files, so a date-range run does not reuse "
+             "the checkpoint of the main collection",
+    )
     args = parser.parse_args()
 
     os.makedirs(args.checkpoint_dir, exist_ok=True)
@@ -453,13 +491,14 @@ def main():
     for repo in args.repos:
         repo_slug      = repo.replace("/", "_")
         checkpoint_path = os.path.join(
-            args.checkpoint_dir, f"checkpoint_{repo_slug}.json"
+            args.checkpoint_dir, f"checkpoint_{repo_slug}{args.checkpoint_tag}.json"
         )
         print(f"\n{'='*60}")
         print(f"Collecting: {repo}  (target: {args.per_repo} PRs)")
         print(f"{'='*60}")
 
-        records = collect_repo(repo, args.per_repo, checkpoint_path)
+        records = collect_repo(repo, args.per_repo, checkpoint_path,
+                               args.merged_from, args.merged_to)
         all_records.extend(records)
         print(f"Running total: {len(all_records)} PRs across all repos so far")
 

@@ -1,0 +1,10 @@
+{
+ "status_counts": {
+  "tests_failed": 2,
+  "no_core_tests": 1
+ },
+ "prs_evaluated": 0,
+ "prs_with_any_covered_hunk": 0,
+ "summary": {},
+ "per_pr": []
+}

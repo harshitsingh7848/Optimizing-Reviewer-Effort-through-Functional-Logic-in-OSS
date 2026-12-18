@@ -1,0 +1,127 @@
+{"status": "ok", "modules": ["backends"], "scores": [0, 0], "tests_run": 204, "number": 22462}
+{"status": "ok", "modules": ["humanize_tests"], "scores": [4, 0, 4, 4], "tests_run": 17, "number": 22258}
+{"status": "no_core_tests", "number": 22186}
+{"status": "ok", "modules": ["gis_tests", "queries", "utils_tests", "view_tests"], "scores": [0, 0, 0, 0, 0, 0, 0], "tests_run": 0, "number": 22176}
+{"status": "ok", "modules": ["queries"], "scores": [0, 314, 271], "tests_run": 496, "number": 22169}
+{"status": "ok", "modules": ["sessions_tests", "backends"], "scores": [14, 8], "tests_run": 542, "number": 22143}
+{"status": "ok", "modules": ["multiple_database"], "scores": [11, 26], "tests_run": 80, "number": 22141}
+{"status": "ok", "modules": ["middleware"], "scores": [0, 0, 0, 13, 2], "tests_run": 131, "number": 22137}
+{"status": "ok", "modules": ["forms_tests", "postgres_tests"], "scores": [0, 4, 2], "tests_run": 829, "number": 22132}
+{"status": "ok", "modules": ["backends"], "scores": [0, 0], "tests_run": 201, "number": 22112}
+{"status": "ok", "modules": ["file_storage", "staticfiles_tests", "utils_tests", "backends"], "scores": [0, 0, 0, 11, 11], "tests_run": 1060, "number": 22095}
+{"status": "ok", "modules": ["admin_inlines", "admin_views"], "scores": [118, 3], "tests_run": 573, "number": 22055}
+{"status": "ok", "modules": ["model_fields"], "scores": [7, 0], "tests_run": 403, "number": 22051}
+{"status": "ok", "modules": ["distinct_on_fields"], "scores": [0, 0], "tests_run": 1, "number": 22044}
+{"status": "ok", "modules": ["backends"], "scores": [0, 10], "tests_run": 201, "number": 22030}
+{"status": "ok", "modules": ["admin_docs", "apps", "gis_tests", "i18n"], "scores": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "tests_run": 0, "number": 22026}
+{"status": "ok", "modules": ["template_tests"], "scores": [0, 1120, 199, 0, 1123, 1123, 7, 957, 945, 1073, 1083, 27, 6, 42, 0, 0, 99, 81], "tests_run": 1500, "number": 21982}
+{"status": "ok", "modules": ["select_related"], "scores": [13, 13], "tests_run": 26, "number": 21975}
+{"status": "ok", "modules": ["gis_tests", "backends"], "scores": [0, 0], "tests_run": 0, "number": 21890}
+{"status": "ok", "modules": ["version", "deprecation"], "scores": [0, 0, 1, 23, 9], "tests_run": 102, "number": 21886}
+{"status": "ok", "modules": ["gis_tests"], "scores": [0, 0, 0], "tests_run": 0, "number": 21881}
+{"status": "ok", "modules": ["utils_tests", "backends", "migrations", "tasks"], "scores": [0, 0, 0, 28, 14, 0, 6, 0, 29, 0, 0, 0, 73], "tests_run": 1714, "number": 21875}
+{"status": "ok", "modules": ["lookup"], "scores": [33, 11, 5], "tests_run": 147, "number": 21867}
+{"status": "ok", "modules": ["lookup"], "scores": [0, 41, 41], "tests_run": 140, "number": 21864}
+{"status": "ok", "modules": ["basic", "composite_pk", "serializers"], "scores": [27, 68], "tests_run": 321, "number": 21861}
+{"status": "ok", "modules": ["admin_views", "conditional_processing", "csrf_tests", "decorators"], "scores": [170, 36, 8, 5, 544, 0, 2, 4, 4, 0, 8, 5, 0, 29, 0, 0], "tests_run": 715, "number": 21855}
+{"status": "ok", "modules": ["model_fields"], "scores": [0, 0, 0], "tests_run": 398, "number": 21825}
+{"status": "ok", "modules": ["composite_pk", "foreign_object"], "scores": [0, 6], "tests_run": 243, "number": 21806}
+{"status": "ok", "modules": ["admin_views", "aggregation_regress", "annotations", "async"], "scores": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "tests_run": 734, "number": 21805}
+{"status": "ok", "modules": ["filtered_relation"], "scores": [9, 18, 11, 10], "tests_run": 66, "number": 21803}
+{"status": "ok", "modules": ["composite_pk", "ordering"], "scores": [0, 13, 13, 11, 4], "tests_run": 212, "number": 21784}
+{"status": "ok", "modules": ["annotations"], "scores": [0, 6], "tests_run": 92, "number": 21775}
+{"status": "ok", "modules": ["admin_changelist"], "scores": [4, 0, 11], "tests_run": 96, "number": 21754}
+{"status": "ok", "modules": ["basic"], "scores": [0, 0, 44, 43, 39, 1, 3, 3], "tests_run": 81, "number": 21749}
+{"status": "ok", "modules": ["invalid_models_tests"], "scores": [66, 66], "tests_run": 321, "number": 21746}
+{"status": "ok", "modules": ["backends"], "scores": [0, 1], "tests_run": 197, "number": 21699}
+{"status": "ok", "modules": ["migrations"], "scores": [36, 20, 33, 33, 5], "tests_run": 830, "number": 21690}
+{"status": "ok", "modules": ["bulk_create"], "scores": [44, 43], "tests_run": 54, "number": 21677}
+{"status": "ok", "modules": ["test_runner"], "scores": [0, 6, 0, 0, 1, 1, 0], "tests_run": 170, "number": 21629}
+{"status": "ok", "modules": ["mail"], "scores": [0, 18, 116, 71], "tests_run": 234, "number": 21610}
+{"status": "ok", "modules": ["admin_changelist", "admin_inlines", "admin_views", "admin_widgets"], "scores": [0, 0], "tests_run": 737, "number": 21596}
+{"status": "ok", "modules": ["admin_views", "deprecation", "modeladmin"], "scores": [0, 1, 1, 0, 0, 20], "tests_run": 753, "number": 21553}
+{"status": "ok", "modules": ["serializers", "syndication_tests"], "scores": [25, 2, 25], "tests_run": 74, "number": 21531}
+{"status": "ok", "modules": ["middleware_exceptions", "middleware", "flatpages_tests", "messages_tests"], "scores": [0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], "tests_run": 279, "number": 21523}
+{"status": "ok", "modules": ["csrf_tests", "deprecation", "urlpatterns_reverse", "middleware"], "scores": [0, 0, 0, 0, 0, 0, 0, 206, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 22], "tests_run": 382, "number": 21519}
+{"status": "ok", "modules": ["cache", "middleware", "utils_tests"], "scores": [0, 18, 0, 24, 5, 43], "tests_run": 954, "number": 21506}
+{"status": "ok", "modules": ["admin_utils"], "scores": [10, 8, 12], "tests_run": 51, "number": 21495}
+{"status": "ok", "modules": ["view_tests"], "scores": [2, 72], "tests_run": 186, "number": 21444}
+{"status": "ok", "modules": ["cache", "middleware"], "scores": [0, 16, 14], "tests_run": 352, "number": 21441}
+{"status": "ok", "modules": ["cache", "middleware", "utils_tests"], "scores": [0, 23, 0, 4, 9, 18, 4, 4, 48], "tests_run": 943, "number": 21438}
+{"status": "ok", "modules": ["template_tests"], "scores": [12, 0, 11], "tests_run": 1472, "number": 21357}
+{"status": "ok", "modules": ["serializers"], "scores": [13, 1], "tests_run": 72, "number": 21340}
+{"status": "ok", "modules": ["httpwrappers"], "scores": [0, 7], "tests_run": 83, "number": 21319}
+{"status": "ok", "modules": ["gis_tests"], "scores": [0, 0, 0, 0, 0, 0, 0], "tests_run": 0, "number": 21310}
+{"status": "ok", "modules": ["admin_docs", "admin_scripts", "urlpatterns"], "scores": [0, 0, 0, 4, 4, 0, 5, 0, 0, 0], "tests_run": 288, "number": 21307}
+{"status": "ok", "modules": ["responses"], "scores": [0, 54, 54], "tests_run": 56, "number": 21290}
+{"status": "ok", "modules": ["auth_tests", "deprecation"], "scores": [0, 0, 0], "tests_run": 822, "number": 21283}
+{"status": "ok", "modules": ["admin_scripts", "bash_completion", "i18n", "sphinx_tests"], "scores": [0, 0, 0, 0, 0, 0, 0, 0], "tests_run": 394, "number": 21260}
+{"status": "ok", "modules": ["forms_tests"], "scores": [30, 29, 1, 0], "tests_run": 821, "number": 21241}
+{"status": "ok", "modules": ["forms_tests"], "scores": [0, 25, 16], "tests_run": 821, "number": 21239}
+{"status": "ok", "modules": ["template_tests"], "scores": [0, 0, 0, 297, 0, 7, 8, 5, 0, 0, 317], "tests_run": 1519, "number": 21237}
+{"status": "ok", "modules": ["admin_views", "auth_tests", "logging_tests", "mail"], "scores": [6, 532, 78, 3, 6, 41, 0, 0, 0, 0, 124, 22, 17, 11, 0, 32, 26, 26, 15, 0, 172, 26, 22, 0, 100, 0, 5, 135, 15, 146, 0, 200, 102, 0, 0, 0, 0, 0, 0, 0, 13, 12], "tests_run": 1521, "number": 21231}
+{"status": "ok", "modules": ["check_framework"], "scores": [0, 0, 4, 4], "tests_run": 199, "number": 21230}
+{"status": "ok", "modules": ["auth_tests"], "scores": [0, 0], "tests_run": 766, "number": 21227}
+{"status": "ok", "modules": ["fixtures"], "scores": [1, 43], "tests_run": 53, "number": 21213}
+{"status": "ok", "modules": ["auth_tests", "middleware"], "scores": [0, 13, 56, 69], "tests_run": 885, "number": 21208}
+{"status": "ok", "modules": ["auth_tests", "middleware"], "scores": [2, 50, 27, 0, 27], "tests_run": 869, "number": 21203}
+{"status": "ok", "modules": ["signing", "utils_tests"], "scores": [0, 18, 0, 21], "tests_run": 634, "number": 21199}
+{"status": "ok", "modules": ["fixtures_regress"], "scores": [40, 43, 40], "tests_run": 66, "number": 21194}
+{"status": "ok", "modules": ["admin_views"], "scores": [53, 10], "tests_run": 462, "number": 21179}
+{"status": "ok", "modules": ["deprecation"], "scores": [0, 0, 17], "tests_run": 52, "number": 21178}
+{"status": "ok", "modules": ["admin_scripts", "settings_tests", "shell"], "scores": [6, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1], "tests_run": 313, "number": 21157}
+{"status": "ok", "modules": ["migrations", "schema", "backends"], "scores": [6, 0, 16], "tests_run": 1193, "number": 21156}
+{"status": "ok", "modules": ["file_uploads", "model_fields", "urlpatterns", "auth_tests"], "scores": [0, 0, 0, 0, 1, 0, 4], "tests_run": 1218, "number": 21145}
+{"status": "ok", "modules": ["queries", "backends"], "scores": [0, 61, 61], "tests_run": 688, "number": 21102}
+{"status": "ok", "modules": ["aggregation", "postgres_tests", "backends"], "scores": [0, 0, 0, 0, 0, 0, 0, 6, 9, 0, 12], "tests_run": 360, "number": 21092}
+{"status": "ok", "modules": ["auth_tests"], "scores": [146, 94, 46, 28, 22], "tests_run": 768, "number": 21060}
+{"status": "ok", "modules": ["serializers"], "scores": [14, 0, 14, 6, 0, 0, 4, 14], "tests_run": 71, "number": 21057}
+{"status": "ok", "modules": ["expressions_case", "expressions"], "scores": [0, 85, 0, 0, 0], "tests_run": 301, "number": 21046}
+{"status": "ok", "modules": ["auth_tests"], "scores": [39, 19], "tests_run": 740, "number": 21045}
+{"status": "ok", "modules": ["auth_tests", "backends", "handlers"], "scores": [110, 0, 93, 14, 0, 3, 3], "tests_run": 977, "number": 21041}
+{"status": "ok", "modules": ["auth_tests", "backends"], "scores": [0, 0, 0], "tests_run": 939, "number": 20959}
+{"status": "ok", "modules": ["staticfiles_tests"], "scores": [0, 0, 0, 4, 10, 10, 10], "tests_run": 153, "number": 20942}
+{"status": "ok", "modules": ["admin_views", "modeladmin", "template_tests", "admin_filters"], "scores": [11, 143, 143, 0, 30, 0, 52, 0, 69, 18], "tests_run": 2209, "number": 20903}
+{"status": "ok", "modules": ["staticfiles_tests"], "scores": [3, 10, 9], "tests_run": 125, "number": 20852}
+{"status": "ok", "modules": ["admin_views", "admin_widgets", "forms_tests", "model_fields"], "scores": [0, 7, 0, 0, 135, 0, 0, 0, 60, 0, 0, 4, 252, 0, 0, 0, 0, 169], "tests_run": 1721, "number": 20848}
+{"status": "ok", "modules": ["staticfiles_tests"], "scores": [0, 10, 10, 10], "tests_run": 125, "number": 20828}
+{"status": "ok", "modules": ["schema", "backends"], "scores": [0, 0, 0, 0, 0], "tests_run": 377, "number": 20817}
+{"status": "ok", "modules": ["logging_tests", "signals"], "scores": [0, 0, 5], "tests_run": 88, "number": 20792}
+{"status": "ok", "modules": ["admin_changelist"], "scores": [19, 3], "tests_run": 87, "number": 20718}
+{"status": "ok", "modules": ["mail"], "scores": [16, 4, 16, 26, 0], "tests_run": 136, "number": 20685}
+{"status": "ok", "modules": ["admin_views"], "scores": [11, 11], "tests_run": 435, "number": 20679}
+{"status": "ok", "modules": ["backends"], "scores": [0, 23, 1], "tests_run": 196, "number": 20670}
+{"status": "ok", "modules": ["annotations", "filtered_relation", "foreign_object", "queries"], "scores": [0, 0, 0, 533, 0, 0, 1, 552, 2, 0, 165, 4, 39, 237, 236, 531], "tests_run": 712, "number": 20587}
+{"status": "ok", "modules": ["cache", "backends"], "scores": [0, 4, 55, 55], "tests_run": 416, "number": 20583}
+{"status": "ok", "modules": ["migrations"], "scores": [0, 53], "tests_run": 816, "number": 20543}
+{"status": "ok", "modules": ["auth_tests", "apps"], "scores": [0, 1, 0, 6], "tests_run": 787, "number": 20539}
+{"status": "ok", "modules": ["admin_changelist", "composite_pk", "ordering"], "scores": [76, 0, 85], "tests_run": 288, "number": 20518}
+{"status": "ok", "modules": ["requests_tests"], "scores": [0, 30, 31], "tests_run": 115, "number": 20498}
+{"status": "ok", "modules": ["forms_tests"], "scores": [0, 0], "tests_run": 801, "number": 20471}
+{"status": "ok", "modules": ["postgres_tests", "constraints"], "scores": [0, 0, 0], "tests_run": 98, "number": 20462}
+{"status": "ok", "modules": ["backends", "composite_pk"], "scores": [0, 22, 0, 0, 0, 119], "tests_run": 353, "number": 20461}
+{"status": "ok", "modules": ["get_earliest_or_latest", "queries"], "scores": [14, 5, 61], "tests_run": 494, "number": 20458}
+{"status": "ok", "modules": ["tasks"], "scores": [0, 7], "tests_run": 81, "number": 20456}
+{"status": "ok", "modules": ["queries", "contenttypes_tests"], "scores": [7, 1, 0, 0, 0, 0, 0, 5, 0, 7, 0, 0, 18, 494, 451, 0], "tests_run": 574, "number": 20436}
+{"status": "ok", "modules": ["utils_tests"], "scores": [3, 3], "tests_run": 601, "number": 20427}
+{"status": "ok", "modules": ["serializers"], "scores": [0, 0, 0, 0, 6, 0], "tests_run": 71, "number": 20420}
+{"status": "ok", "modules": ["aggregation_regress"], "scores": [15, 15], "tests_run": 70, "number": 20374}
+{"status": "ok", "modules": ["annotations", "backends"], "scores": [0, 0, 0, 0, 107], "tests_run": 284, "number": 20369}
+{"status": "ok", "modules": ["admin_views", "template_tests"], "scores": [0, 17, 0, 353, 0, 5, 4, 3, 0, 365], "tests_run": 1928, "number": 20340}
+{"status": "ok", "modules": ["gis_tests"], "scores": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "tests_run": 0, "number": 20338}
+{"status": "ok", "modules": ["test_runner"], "scores": [1, 0], "tests_run": 164, "number": 20329}
+{"status": "ok", "modules": ["backends"], "scores": [0, 0, 0], "tests_run": 196, "number": 20312}
+{"status": "ok", "modules": ["expressions"], "scores": [0, 96], "tests_run": 212, "number": 20309}
+{"status": "ok", "modules": ["serializers"], "scores": [2, 11, 2, 12], "tests_run": 71, "number": 20308}
+{"status": "ok", "modules": ["model_fields", "postgres_tests", "backends", "gis_tests"], "scores": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "tests_run": 0, "number": 20300}
+{"status": "ok", "modules": ["signals", "dispatch"], "scores": [0, 16, 3, 0, 5, 3, 5], "tests_run": 56, "number": 20288}
+{"status": "ok", "modules": ["admin_utils", "delete", "inspectdb", "introspection"], "scores": [0, 0, 0, 0], "tests_run": 157, "number": 20286}
+{"status": "ok", "modules": ["db_functions", "backends"], "scores": [0, 0, 1], "tests_run": 496, "number": 20282}
+{"status": "ok", "modules": ["httpwrappers", "shortcuts"], "scores": [13, 0, 0, 4], "tests_run": 91, "number": 20273}
+{"status": "ok", "modules": ["utils_tests"], "scores": [0, 0], "tests_run": 599, "number": 20183}
+{"status": "ok", "modules": ["db_functions", "backends"], "scores": [0, 0, 0, 0, 0, 0, 5, 1, 0, 0, 0, 0, 2], "tests_run": 496, "number": 20101}
+{"status": "ok", "modules": ["syndication_tests", "utils_tests"], "scores": [0, 4], "tests_run": 633, "number": 20098}
+{"status": "ok", "modules": ["migrations"], "scores": [15, 5, 16], "tests_run": 815, "number": 20094}
+{"status": "ok", "modules": ["admin_views", "template_tests"], "scores": [10, 10, 10, 10, 10, 9, 9, 0, 17, 17, 7, 60, 8, 11, 5, 6, 76], "tests_run": 1928, "number": 20086}
+{"status": "ok", "modules": ["m2m_signals", "serializers"], "scores": [3, 15, 11, 17, 12, 5, 17, 14, 7, 13, 11, 13, 6, 6, 6], "tests_run": 87, "number": 20067}
+{"status": "ok", "modules": ["inspectdb", "invalid_models_tests", "backends", "introspection"], "scores": [24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9], "tests_run": 551, "number": 20055}

@@ -1,0 +1,110 @@
+{
+ "n_prs": 124,
+ "results": [
+  {
+   "model": "random",
+   "top1": 0.413,
+   "top3": 0.86,
+   "mrr": 0.641,
+   "p_mrr_vs_size_only": 0.0
+  },
+  {
+   "model": "largest hunk first",
+   "top1": 0.664,
+   "top3": 0.983,
+   "mrr": 0.819,
+   "p_mrr_vs_size_only": null
+  },
+  {
+   "model": "size only",
+   "top1": 0.664,
+   "top3": 0.983,
+   "mrr": 0.819,
+   "p_mrr_vs_size_only": null
+  },
+  {
+   "model": "size + coverage_count",
+   "top1": 0.674,
+   "top3": 0.986,
+   "mrr": 0.824,
+   "p_mrr_vs_size_only": 0.4887
+  },
+  {
+   "model": "size + ochiai",
+   "top1": 0.666,
+   "top3": 0.986,
+   "mrr": 0.819,
+   "p_mrr_vs_size_only": 0.7842
+  },
+  {
+   "model": "size + test_gap",
+   "top1": 0.663,
+   "top3": 0.986,
+   "mrr": 0.819,
+   "p_mrr_vs_size_only": 0.9062
+  },
+  {
+   "model": "size + text_sim",
+   "top1": 0.718,
+   "top3": 0.976,
+   "mrr": 0.847,
+   "p_mrr_vs_size_only": 0.0621
+  },
+  {
+   "model": "size + role",
+   "top1": 0.648,
+   "top3": 0.983,
+   "mrr": 0.812,
+   "p_mrr_vs_size_only": 0.6191
+  },
+  {
+   "model": "all signals + size",
+   "top1": 0.722,
+   "top3": 0.984,
+   "mrr": 0.849,
+   "p_mrr_vs_size_only": 0.0483
+  },
+  {
+   "model": "all + size, without coverage_count",
+   "top1": 0.722,
+   "top3": 0.976,
+   "mrr": 0.848,
+   "p_mrr_vs_size_only": 0.0603
+  },
+  {
+   "model": "all + size, without ochiai",
+   "top1": 0.73,
+   "top3": 0.984,
+   "mrr": 0.853,
+   "p_mrr_vs_size_only": 0.0309
+  },
+  {
+   "model": "all + size, without test_gap",
+   "top1": 0.722,
+   "top3": 0.984,
+   "mrr": 0.849,
+   "p_mrr_vs_size_only": 0.0483
+  },
+  {
+   "model": "all + size, without text_sim",
+   "top1": 0.69,
+   "top3": 0.986,
+   "mrr": 0.833,
+   "p_mrr_vs_size_only": 0.2358
+  },
+  {
+   "model": "all + size, without role",
+   "top1": 0.722,
+   "top3": 0.976,
+   "mrr": 0.849,
+   "p_mrr_vs_size_only": 0.0438
+  },
+  {
+   "model": "all signals, no size (POC B combined_lr)",
+   "top1": 0.613,
+   "top3": 0.976,
+   "mrr": 0.79,
+   "p_mrr_vs_size_only": 0.263
+  }
+ ]
+}

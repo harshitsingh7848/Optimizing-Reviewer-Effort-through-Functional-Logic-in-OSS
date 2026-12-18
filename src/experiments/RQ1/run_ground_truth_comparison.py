@@ -440,7 +440,7 @@ def main():
                   f"(n_test={stats['n_test']})")
 
 
-    print("PART 4: Feature Importance (full model, best GT)")
+    print("PART 4: Feature Importance (full model, GT1 labels)")
 
     rf_full = RandomForestClassifier(n_estimators=100, random_state=42)
     rf_full.fit(X_full, y_best)
@@ -495,7 +495,7 @@ def main():
     )
     plot_feature_importance(
         importances, ALL_FEATURES,
-        f"RQ1: Feature Importance — {GT_FULL_LABELS[best_gt]}",
+        f"RQ1: Feature Importance — {GT_FULL_LABELS['GT1_comments']}",  # model is fit on y_best = GT1 labels
         os.path.join(args.figdir, "rq1_feature_importance_full.png"),
     )
     if loro:

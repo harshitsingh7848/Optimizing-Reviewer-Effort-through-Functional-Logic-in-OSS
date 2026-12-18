@@ -1,0 +1,52 @@
+{
+ "n_prs": 2468,
+ "no_review": 30,
+ "history_rewritten": 464,
+ "share_changed_after_first_review": {
+  "commit_count": 0.8059157212317666,
+  "additions": 0.7029983792544571,
+  "deletions": 0.5437601296596435,
+  "files_changed": 0.41247974068071314
+ },
+ "results": [
+  {
+   "condition": "Structural (8), at merge",
+   "auc": 0.7727,
+   "auc_sd": 0.0173,
+   "p_vs_at_merge": null
+  },
+  {
+   "condition": "Structural (8), size features at first review",
+   "auc": 0.7301,
+   "auc_sd": 0.0166,
+   "p_vs_at_merge": 0.0006
+  },
+  {
+   "condition": "Size only (3), at merge",
+   "auc": 0.6525,
+   "auc_sd": 0.0188,
+   "p_vs_at_merge": 0.0
+  },
+  {
+   "condition": "Size only (3), at first review",
+   "auc": 0.5859,
+   "auc_sd": 0.0198,
+   "p_vs_at_merge": 0.0
+  },
+  {
+   "condition": "Lines changed, at merge",
+   "auc": 0.6918,
+   "auc_sd": 0.0165,
+   "p_vs_at_merge": 0.0
+  },
+  {
+   "condition": "Lines changed, at first review",
+   "auc": 0.6355,
+   "auc_sd": 0.019,
+   "p_vs_at_merge": 0.0
+  }
+ ],
+ "notes": [
+  "Code metrics (complexity, nesting, logic density) are still computed at merge."
+ ]
+}

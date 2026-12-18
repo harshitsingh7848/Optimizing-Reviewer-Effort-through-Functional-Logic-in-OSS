@@ -1,0 +1,267 @@
+{
+  "experiment": "RQ1 clean evaluation (Tasks 27, 28, 31 + baselines)",
+  "dataset": "data.json",
+  "n_prs": 2468,
+  "repos": {
+    "django/django": 468,
+    "microsoft/vscode": 1000,
+    "scikit-learn/scikit-learn": 1000
+  },
+  "label": "GT8, per-repo median",
+  "cv": "5x5 repeated, stratified by repo+label",
+  "part1_main": [
+    {
+      "condition": "Majority class (baseline)",
+      "auc": 0.5,
+      "auc_sd": 0.0,
+      "f1": 0.5332,
+      "precision_at_10pct": 0.5
+    },
+    {
+      "condition": "Lines changed, no model (baseline)",
+      "auc": 0.6918,
+      "auc_sd": 0.0169,
+      "f1": 0.6422,
+      "precision_at_10pct": 0.7616,
+      "delta_auc": -0.0866,
+      "p_corrected_t": 0.0
+    },
+    {
+      "condition": "Size only: RF on 3 size features (baseline)",
+      "auc": 0.6525,
+      "auc_sd": 0.0192,
+      "f1": 0.6241,
+      "precision_at_10pct": 0.6865,
+      "delta_auc": -0.1259,
+      "p_corrected_t": 0.0
+    },
+    {
+      "condition": "Structural (8): RF",
+      "auc": 0.7784,
+      "auc_sd": 0.0225,
+      "f1": 0.7087,
+      "precision_at_10pct": 0.929
+    },
+    {
+      "condition": "Structural (8): logistic regression (log1p)",
+      "auc": 0.7828,
+      "auc_sd": 0.0223,
+      "f1": 0.6972,
+      "precision_at_10pct": 0.9241,
+      "delta_auc": 0.0045,
+      "p_corrected_t": 0.4813
+    },
+    {
+      "condition": "Structural + TF-IDF(50), fit in-fold",
+      "auc": 0.7846,
+      "auc_sd": 0.0216,
+      "f1": 0.7118,
+      "precision_at_10pct": 0.9282,
+      "delta_auc": 0.0062,
+      "p_corrected_t": 0.2545
+    },
+    {
+      "condition": "Structural + TF-IDF(100), fit in-fold",
+      "auc": 0.7827,
+      "auc_sd": 0.0209,
+      "f1": 0.7043,
+      "precision_at_10pct": 0.9224,
+      "delta_auc": 0.0043,
+      "p_corrected_t": 0.5118
+    },
+    {
+      "condition": "LEAKY: Structural + social incl. comment_word_count",
+      "auc": 0.9888,
+      "auc_sd": 0.0025,
+      "f1": 0.9454,
+      "precision_at_10pct": 1.0,
+      "delta_auc": 0.2104,
+      "p_corrected_t": 0.0
+    },
+    {
+      "condition": "POST-REVIEW: Structural + participants + rounds",
+      "auc": 0.9169,
+      "auc_sd": 0.0103,
+      "f1": 0.8233,
+      "precision_at_10pct": 0.9943,
+      "delta_auc": 0.1386,
+      "p_corrected_t": 0.0
+    }
+  ],
+  "part3_cross_repo": {
+    "django/django": {
+      "structural_8": {
+        "auc": 0.6518,
+        "f1": 0.2727
+      },
+      "lines_changed_only": {
+        "auc": 0.6644
+      }
+    },
+    "microsoft/vscode": {
+      "structural_8": {
+        "auc": 0.499,
+        "f1": 0.2546
+      },
+      "lines_changed_only": {
+        "auc": 0.7405
+      }
+    },
+    "scikit-learn/scikit-learn": {
+      "structural_8": {
+        "auc": 0.7789,
+        "f1": 0.6899
+      },
+      "lines_changed_only": {
+        "auc": 0.745
+      }
+    }
+  },
+  "part4_gt_validity": {
+    "GT1 comments": {
+      "balance_high": 0.477,
+      "independent_signal_auc": {
+        "review_rounds": 0.8874,
+        "comment_word_count": 0.9584,
+        "participant_count": 0.802,
+        "review_duration_hours": 0.7268
+      },
+      "mean_all_independent": 0.8437,
+      "mean_common_set": 0.8054,
+      "common_set": [
+        "review_rounds",
+        "review_duration_hours",
+        "participant_count"
+      ]
+    },
+    "GT2 rounds": {
+      "balance_high": 0.412,
+      "independent_signal_auc": {
+        "total_comments": 0.9242,
+        "comment_word_count": 0.8885,
+        "participant_count": 0.8284,
+        "review_duration_hours": 0.7163
+      },
+      "mean_all_independent": 0.8393,
+      "mean_common_set": 0.7724,
+      "common_set": [
+        "review_duration_hours",
+        "participant_count"
+      ]
+    },
+    "GT3 wordiness": {
+      "balance_high": 0.5,
+      "independent_signal_auc": {
+        "total_comments": 0.957,
+        "review_rounds": 0.8585,
+        "participant_count": 0.8033,
+        "review_duration_hours": 0.7215
+      },
+      "mean_all_independent": 0.8351,
+      "mean_common_set": 0.7944,
+      "common_set": [
+        "review_rounds",
+        "review_duration_hours",
+        "participant_count"
+      ]
+    },
+    "GT4 participants": {
+      "balance_high": 0.28,
+      "independent_signal_auc": {
+        "total_comments": 0.794,
+        "review_rounds": 0.8116,
+        "comment_word_count": 0.7969,
+        "review_duration_hours": 0.7058
+      },
+      "mean_all_independent": 0.7771,
+      "mean_common_set": 0.7587,
+      "common_set": [
+        "review_rounds",
+        "review_duration_hours"
+      ]
+    },
+    "GT5 duration": {
+      "balance_high": 0.5,
+      "independent_signal_auc": {
+        "total_comments": 0.7225,
+        "review_rounds": 0.7134,
+        "comment_word_count": 0.7245,
+        "participant_count": 0.6745
+      },
+      "mean_all_independent": 0.7087,
+      "mean_common_set": 0.694,
+      "common_set": [
+        "review_rounds",
+        "participant_count"
+      ]
+    },
+    "GT6 C+R+W": {
+      "balance_high": 0.5,
+      "independent_signal_auc": {
+        "participant_count": 0.8358,
+        "review_duration_hours": 0.7319
+      },
+      "mean_all_independent": 0.7838,
+      "mean_common_set": 0.7838,
+      "common_set": [
+        "review_duration_hours",
+        "participant_count"
+      ]
+    },
+    "GT7 C+R": {
+      "balance_high": 0.494,
+      "independent_signal_auc": {
+        "comment_word_count": 0.9267,
+        "participant_count": 0.8411,
+        "review_duration_hours": 0.7325
+      },
+      "mean_all_independent": 0.8334,
+      "mean_common_set": 0.7868,
+      "common_set": [
+        "review_duration_hours",
+        "participant_count"
+      ]
+    },
+    "GT8 C+W": {
+      "balance_high": 0.5,
+      "independent_signal_auc": {
+        "review_rounds": 0.8704,
+        "participant_count": 0.8071,
+        "review_duration_hours": 0.7252
+      },
+      "mean_all_independent": 0.8009,
+      "mean_common_set": 0.8009,
+      "common_set": [
+        "review_rounds",
+        "review_duration_hours",
+        "participant_count"
+      ]
+    },
+    "GT9 C+R+W+D": {
+      "balance_high": 0.5,
+      "independent_signal_auc": {
+        "participant_count": 0.8174
+      },
+      "mean_all_independent": 0.8174,
+      "mean_common_set": 0.8174,
+      "common_set": [
+        "participant_count"
+      ]
+    }
+  },
+  "part5_permutation_importance": {
+    "body_word_count": 0.0191,
+    "additions": 0.1062,
+    "deletions": 0.005,
+    "files_changed": 0.0186,
+    "commit_count": 0.0837,
+    "cyclomatic_delta_total": 0.0092,
+    "max_nesting_depth": 0.0057,
+    "logic_density_total": 0.0027
+  },
+  "notes": [
+    "LEAKY row uses comment_word_count, which is part of the GT8 label: not a valid result.",
+    "POST-REVIEW row uses signals only known after review: not usable for pre-review prioritization.",
+    "Structural features are taken at merge time (see Task 29)."
+  ]
+}

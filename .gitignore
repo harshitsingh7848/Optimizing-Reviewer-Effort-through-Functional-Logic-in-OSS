@@ -1,3 +1,8 @@
 __pycache__
 *.pyc
 config.py
+# local environment and caches (not for GitHub)
+.venv/
+cache/
+# collection checkpoints (the final datasets are kept)
+data/checkpoint_*.json

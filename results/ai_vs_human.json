@@ -1,0 +1,97 @@
+{
+ "label_counts_all_collected": {
+  "ai_assisted": 89,
+  "human": 81,
+  "no_section": 80
+ },
+ "usable_prs_per_group": {
+  "human": 34,
+  "ai_assisted": 58
+ },
+ "review_patterns": {
+  "hunks": {
+   "human_median": 3.0,
+   "ai_median": 3.5,
+   "p": 0.3836
+  },
+  "hotspot_share": {
+   "human_median": 0.5,
+   "ai_median": 0.41428571428571426,
+   "p": 0.4663
+  },
+  "inline_comments": {
+   "human_median": 3.5,
+   "ai_median": 4.0,
+   "p": 0.2503
+  },
+  "commits": {
+   "human_median": 1.0,
+   "ai_median": 1.0,
+   "p": 0.8453
+  },
+  "lines_changed": {
+   "human_median": 16.0,
+   "ai_median": 30.0,
+   "p": 0.0484
+  }
+ },
+ "ranking": {
+  "random": {
+   "human": {
+    "n": 34,
+    "top1": 0.429,
+    "mrr": 0.661
+   },
+   "ai_assisted": {
+    "n": 55,
+    "top1": 0.393,
+    "mrr": 0.623
+   },
+   "p_mrr": 0.4319
+  },
+  "size only": {
+   "human": {
+    "n": 34,
+    "top1": 0.76,
+    "mrr": 0.867
+   },
+   "ai_assisted": {
+    "n": 55,
+    "top1": 0.565,
+    "mrr": 0.768
+   },
+   "p_mrr": 0.07
+  },
+  "text similarity": {
+   "human": {
+    "n": 34,
+    "top1": 0.618,
+    "mrr": 0.794
+   },
+   "ai_assisted": {
+    "n": 55,
+    "top1": 0.538,
+    "mrr": 0.727
+   },
+   "p_mrr": 0.323
+  },
+  "all signals + size": {
+   "human": {
+    "n": 34,
+    "top1": 0.853,
+    "mrr": 0.912
+   },
+   "ai_assisted": {
+    "n": 55,
+    "top1": 0.6,
+    "mrr": 0.789
+   },
+   "p_mrr": 0.0262
+  }
+ },
+ "rq1_django_labels": {
+  "ai_assisted": 28,
+  "no_section": 419,
+  "human": 21
+ }
+}

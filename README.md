@@ -97,6 +97,39 @@ python -m evaluation.get_plots_rq3
 
 ---
 
+## Work since Meeting 4 (December 2026)
+
+Multi-repo dataset (2,468 PRs from django/django, microsoft/vscode, scikit-learn/scikit-learn) and the hot-spot study. Run from the project root. Task numbers refer to the research task tracker; findings are written up in the "Research findings since Meeting 4" doc.
+
+### RQ1: effort prediction (GT8 label, 5x5 cross-validation)
+
+| Step | Script | Input | Output | Task |
+| --- | --- | --- | --- | --- |
+| Collect PRs | `src/experiments/RQ1/collect_dataset.py` | GitHub API | `data/pr_dataset_multi_repo.json` | |
+| TypeScript code metrics for VS Code | `src/experiments/RQ1/compute_ts_metrics.py --repo-dir ../vscode` | blob-less VS Code clone | `data/pr_dataset_multi_repo_ts.json` | #35 |
+| Main evaluation (baselines, TF-IDF in-fold, leakage, cross-repo, label validity) | `src/experiments/RQ1/run_rq1_clean_evaluation.py` | either dataset | `results/rq1_clean_evaluation.json`, `results/rq1_clean_evaluation_ts.json` | #27, #28, #31, #35 |
+| Embeddings | `src/experiments/RQ1/run_semantic_embeddings_effort_prediction.py` | dataset | `results/rq1_embeddings.json` | #5 |
+| Size features at first review | `src/experiments/RQ1/collect_prereview_features.py` (needs `GITHUB_TOKEN`) | GitHub API | `data/prereview_features.jsonl` | #29 |
+| Pre-review evaluation | `src/experiments/RQ1/run_rq1_prereview.py` | dataset + pre-review features | `results/rq1_prereview.json` | #29 |
+| Ground-truth comparison, thresholds, error overlap | `run_ground_truth_comparison.py`, `analyze_split_thresholds.py`, `analyze_error_overlap.py` | dataset | `results/rq1_full_poc_results.json`, `results/rq1_split_comparison/`, `results/rq1_error_overlap/` | |
+
+### RQ2: risk flags and hot-spot ranking
+
+| Step | Script | Input | Output | Task |
+| --- | --- | --- | --- | --- |
+| Risk classifier, false positives fixed | `src/experiments/RQ2/get_rq2_risk_fixed.py` | dataset | `results/rq2_risk_fixed.json`, spot-check CSVs | #33, #12 |
+| Risk classifier v2 (literature matching rules) | `src/experiments/RQ2/get_rq2_risk_v2.py` | dataset + fixed results | `results/rq2_risk_v2.json` | #38, #37 |
+| Collect Django PRs with review history | `src/experiments/RQ2/collect_hotspot_dataset.py --target 250` (needs `GITHUB_TOKEN`) | GitHub API | `data/hotspot_raw_django.jsonl` | #2 |
+| Hot-spot labels (commented or revised hunks) | `src/experiments/RQ2/label_hotspots.py` | raw PRs | `data/hotspot_labels_django.json` | #2, #4 |
+| POC A, SkillForge-style coverage | `src/experiments/RQ2/poc_a_skillforge.py --django-repo ../django --worktree ../django_wt` | labels + Django clone | `results/poc_a_skillforge.json` | #2 |
+| POC B, mixed signals | `src/experiments/RQ2/poc_b_mixed.py --django-repo ../django --worktree ../django_wt` | labels + Django clone | `results/poc_b_mixed.json(l)` | #2 |
+| Ablation | `src/experiments/RQ2/poc_ablation.py` | POC B signals | `results/poc_ablation.json` | #7 |
+| AI-assisted vs. human PRs | `src/experiments/RQ2/ai_vs_human.py` | raw PRs, labels, POC B signals | `results/ai_vs_human.json` | #8 |
+
+POC A and POC B need `pip install coverage asgiref sqlparse tzdata`; run them one at a time (they share the Django working copy). `compute_ts_metrics.py` needs `pip install lizard`. Older scripts replaced by these are in `src/_archive/` (see its README); their outputs are in `results/_archive/` and `figures/_archive/`.
+
+---
+
 ## Repository Structure
 
 ```

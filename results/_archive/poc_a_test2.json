@@ -1,0 +1,91 @@
+{
+ "status_counts": {
+  "ok": 2,
+  "no_core_tests": 1
+ },
+ "prs_evaluated": 2,
+ "prs_with_any_covered_hunk": 1,
+ "summary": {
+  "random": {
+   "top1": 0.515,
+   "top3": 1.0,
+   "mrr": 0.742
+  },
+  "largest_hunk": {
+   "top1": 0.5,
+   "top3": 1.0,
+   "mrr": 0.75
+  },
+  "poc_a_core_test_coverage": {
+   "top1": 0.427,
+   "top3": 1.0,
+   "mrr": 0.682
+  }
+ },
+ "per_pr": [
+  {
+   "number": 22462,
+   "n_hunks": 2,
+   "n_hotspots": 1,
+   "scores": [
+    0,
+    0
+   ],
+   "labels": [
+    1,
+    0
+   ],
+   "metrics": {
+    "random": [
+     0.5,
+     1.0,
+     0.75
+    ],
+    "largest_hunk": [
+     0.0,
+     1.0,
+     0.5
+    ],
+    "poc_a_core_test_coverage": [
+     0.5,
+     1.0,
+     0.75
+    ]
+   }
+  },
+  {
+   "number": 22258,
+   "n_hunks": 4,
+   "n_hotspots": 2,
+   "scores": [
+    4,
+    0,
+    4,
+    4
+   ],
+   "labels": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "metrics": {
+    "random": [
+     0.53,
+     1.0,
+     0.733333333333333
+    ],
+    "largest_hunk": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "poc_a_core_test_coverage": [
+     0.355,
+     1.0,
+     0.6133333333333326
+    ]
+   }
+  }
+ ]
+}
